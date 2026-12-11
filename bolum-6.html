@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bölüm 6: Prop Firmalar, Risk Matematiği ve Zihin Programlama</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f7fb;
+  --text: #181d2c;
+  --muted: #525a70;
+  --band: #ccd3ec;
+  --band-light: #e9ecf7;
+  --panel: #ffffff;
+  --line: #d6dae8;
+  --warm: #a8551b;
+  --accent: #d6127e;
+  --blue: #1c6d88;
+  --btn-bg: #ffffff;
+  --btn-text: #181d2c;
+  --btn-active-bg: #181d2c;
+  --btn-active-text: #f6f7fb;
+}
+[data-theme="dark"] {
+  --bg: #121622;
+  --text: #e6e9f4;
+  --muted: #a1a9c0;
+  --band: #232c4a;
+  --band-light: #192036;
+  --panel: #181d2d;
+  --line: #2f3856;
+  --warm: #e0925a;
+  --accent: #ff5aab;
+  --blue: #62c3de;
+  --btn-bg: #181d2d;
+  --btn-text: #e6e9f4;
+  --btn-active-bg: #e6e9f4;
+  --btn-active-text: #121622;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Overpass', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+h1, h2, h3 {
+  font-weight: 800;
+  line-height: 1.08;
+  margin: 0 0 14px 0;
+}
+h1 { font-size: clamp(28px, 4.5vw, 46px); }
+h2 { font-size: clamp(24px, 3vw, 34px); }
+h3 { font-size: 20px; font-weight: 700; }
+p { max-width: 68ch; margin: 0 0 14px 0; }
+a { color: var(--blue); text-decoration: underline; }
+.top-band {
+  background: var(--band);
+  padding: 28px 0 32px 0;
+  border-bottom: 1px solid var(--line);
+}
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.series-label {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text);
+}
+.theme-btn, button {
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--text);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+button.active {
+  background: var(--btn-active-bg);
+  color: var(--btn-active-text);
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.meta-pill {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.info-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+}
+.color-key {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 14px;
+}
+.swatch-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+}
+.hero-visual {
+  margin-top: 24px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px;
+}
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.main-layout {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 28px;
+  padding: 28px 0 48px 0;
+  align-items: start;
+}
+.sidebar {
+  position: sticky;
+  top: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+}
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: var(--band-light);
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 8px 0 14px 0;
+  border: 1px solid var(--line);
+}
+.progress-fill {
+  height: 100%;
+  background: var(--blue);
+  width: 0%;
+  transition: width 0.2s ease;
+}
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 44px;
+}
+.nav-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--muted);
+  flex-shrink: 0;
+}
+.nav-item.done .nav-dot {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+.module {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 28px;
+}
+.mod-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+}
+.mod-tag {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--blue);
+  margin-bottom: 4px;
+}
+.done-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--text);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  background: var(--bg);
+}
+.done-label input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--blue);
+}
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  align-items: start;
+  margin-bottom: 18px;
+}
+.visual-box {
+  background: var(--band-light);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
+}
+.svg-wrap {
+  width: 100%;
+  min-height: 220px;
+}
+.svg-note {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.step-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.step-counter {
+  font-weight: 700;
+  font-size: 14px;
+  margin-left: auto;
+}
+.concept-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.concept-card {
+  background: var(--band-light);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+}
+.concept-card strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+.example-box {
+  background: var(--bg);
+  border-left: 4px solid var(--blue);
+  border-top: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 14px 0;
+}
+.important-box {
+  background: var(--bg);
+  border-left: 4px solid var(--accent);
+  border-top: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 14px 0;
+}
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 12px 0;
+}
+.calc-field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.calc-field input, .calc-field select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--text);
+  background: var(--panel);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+}
+.calc-result {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 15px;
+}
+th, td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+th {
+  background: var(--band-light);
+  font-weight: 700;
+}
+.quiz-box {
+  background: var(--band-light);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  margin-top: 18px;
+}
+.quiz-q {
+  margin-bottom: 16px;
+}
+.quiz-q:last-child { margin-bottom: 0; }
+.quiz-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+.quiz-opt {
+  text-align: left;
+  width: 100%;
+}
+.quiz-opt.correct {
+  background: var(--blue);
+  color: #ffffff;
+  border-color: var(--blue);
+}
+.quiz-opt.wrong {
+  background: var(--warm);
+  color: #ffffff;
+  border-color: var(--warm);
+}
+.quiz-fb {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.source-links {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
+.glossary {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 36px;
+}
+.search-input {
+  width: 100%;
+  max-width: 420px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--text);
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  margin-bottom: 16px;
+}
+.glossary-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+.glossary-item {
+  background: var(--band-light);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+}
+footer {
+  background: #121622;
+  color: #e6e9f4;
+  padding: 28px 0;
+  border-top: 1px solid #2f3856;
+}
+.footer-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer-nav {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.footer-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid #62c3de;
+  color: #e6e9f4;
+  text-decoration: none;
+  font-weight: 600;
+}
+@media (max-width: 900px) {
+  .hero-grid, .main-layout, .split, .calc-grid {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    position: static;
+  }
+  .nav-list {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+  .nav-item {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 600px) {
+  table, thead, tbody, th, td, tr {
+    display: block;
+  }
+  thead { display: none; }
+  tr {
+    background: var(--band-light);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+  td {
+    border: none;
+    padding: 4px 0;
+  }
+  td::before {
+    content: attr(data-label) ": ";
+    font-weight: 700;
+  }
+}
+</style>
+</head>
+<body>
+<header class="top-band">
+  <div class="wrap">
+    <div class="top-bar">
+      <div class="series-label">Jesse Rogers (Casper Trading) — Bölüm 6 / 6</div>
+      <button type="button" class="theme-btn" id="themeBtn">Koyu Tema</button>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <h1>Prop Firmalar, Risk Matematiği ve Zihin Programlama</h1>
+        <p>Harika bir stratejin olsa bile yanlış risk boyutu ve kontrolsüz duygular hesabı sıfırlar. Bu son bölümde fonlu hesap (prop firm) kurallarını, 11 kayba dayanıklı Drawdown Shield matematiğini ve beynini sakinleştirmenin bilimsel yollarını öğreneceksin.</p>
+        <div class="meta-row">
+          <div class="meta-pill">4 Kaynak Video</div>
+          <div class="meta-pill">4 Modül</div>
+          <div class="meta-pill">MNQ Hesaplayıcı + 4 Çizim</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <h3>Bölüm Bilgisi ve Renk Anlamları</h3>
+        <p style="font-size:14px; color:var(--muted); margin-bottom:8px;">Önkoşul: Bölüm 1–5'teki setup ve plan mantığını tamamlamış olmak.</p>
+        <div class="color-key">
+          <div class="swatch-row"><span class="swatch" style="background:var(--band);"></span><span>Bölge / Alan</span></div>
+          <div class="swatch-row"><span class="swatch" style="background:var(--warm);"></span><span>Risk / Korku</span></div>
+          <div class="swatch-row"><span class="swatch" style="background:var(--blue);"></span><span>Kalkan / Hedef</span></div>
+          <div class="swatch-row"><span class="swatch" style="background:var(--accent);"></span><span>Kritik Kural</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="btn-group" id="heroModeBtns">
+        <button type="button" class="active" data-hero="prop">Kayan Drawdown Kuralı</button>
+        <button type="button" class="hero-btn" data-hero="shield">4 Kademeli Kalkan</button>
+        <button type="button" data-hero="mind">Zihin & Circuit Breaker</button>
+      </div>
+      <div class="svg-wrap" id="heroSvgWrap"></div>
+      <p id="heroDesc" style="margin-top:10px; font-weight:600;"></p>
+      <div class="svg-note">temsili, gerçek veri değil</div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap main-layout">
+  <aside class="sidebar">
+    <div style="font-weight:700; font-size:15px;" id="progressText">0 / 4 modül tamamlandı</div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <nav class="nav-list" id="sideNav">
+      <a class="nav-item" href="#mod-1" data-nav="1"><span class="nav-dot"></span>Modül 1: Prop Firmalar</a>
+      <a class="nav-item" href="#mod-2" data-nav="2"><span class="nav-dot"></span>Modül 2: Drawdown Shield</a>
+      <a class="nav-item" href="#mod-3" data-nav="3"><span class="nav-dot"></span>Modül 3: Hızlı Öğrenme</a>
+      <a class="nav-item" href="#mod-4" data-nav="4"><span class="nav-dot"></span>Modül 4: Zihin Programlama</a>
+    </nav>
+  </aside>
+
+  <main>
+    <section class="module" id="mod-1">
+      <div class="mod-head">
+        <div>
+          <div class="mod-tag">Modül 1</div>
+          <h2>Prop Firmalar ve Kayan Drawdown Tuzağı</h2>
+        </div>
+        <label class="done-label"><input type="checkbox" data-done="1"> Tamamladım</label>
+      </div>
+      <div class="split">
+        <div>
+          <p>Prop firm (fonlu hesap) modelinde kendi büyük paranı riske atmak yerine $30–$200 arası değerlendirme ücreti ödeyerek $50.000+ sermayeyi yönetir ve kârın %80–%90'ını alırsın.</p>
+          <p>İki ana kural vardır: Kâr Hedefi ($50k hesapta genellikle $3.000) ve Kayan Zarar Limiti (Trailing Drawdown). Kayan drawdown gerçekleşmemiş en yüksek bakiyeni takip eder ve asla aşağı inmez.</p>
+          <p>Ayrıca gizli kurallara dikkat etmelisin: Tutarlılık Kuralı (en iyi günün toplam kârın %40–%50'sini geçememesi), Günlük Kayıp Limiti ve Minimum İşlem Günü (genelde 5–10 gün).</p>
+        </div>
+        <div class="visual-box">
+          <div class="svg-wrap" id="svgMod1"></div>
+          <div class="step-controls">
+            <button type="button" id="m1Prev">Geri</button>
+            <button type="button" id="m1Next">İleri</button>
+            <span class="step-counter" id="m1Count">1 / 3</span>
+          </div>
+          <p id="m1Caption" style="margin-top:10px; font-size:14px; font-weight:600;"></p>
+          <div class="svg-note">temsili, gerçek veri değil</div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Firma ($50k Hesap)</th><th>Ücret</th><th>Drawdown / $100</th><th>Kâr Hedefi</th><th>Max Hesap</th></tr>
+        </thead>
+        <tbody>
+          <tr><td data-label="Firma">Topstep</td><td data-label="Ücret">$89/ay</td><td data-label="Drawdown">$2.000 ($4.45)</td><td data-label="Hedef">$3.000 (1.5x)</td><td data-label="Max">5 hesap</td></tr>
+          <tr><td data-label="Firma">FundedNext Futures</td><td data-label="Ücret">$129 tek sefer</td><td data-label="Drawdown">$2.000 ($6.45)</td><td data-label="Hedef">$3.000 (1.5x)</td><td data-label="Max">5 hesap</td></tr>
+          <tr><td data-label="Firma">Tradeify</td><td data-label="Ücret">$103/ay</td><td data-label="Drawdown">$2.000 ($5.15)</td><td data-label="Hedef">$2.500 (1.25x)</td><td data-label="Max">10 hesap</td></tr>
+          <tr><td data-label="Firma">Apex (%80 kodla)</td><td data-label="Ücret">$33 (+$80 akt.)</td><td data-label="Drawdown">$2.500 ($1.32)</td><td data-label="Hedef">$3.000 (1.2x)</td><td data-label="Max">20 hesap</td></tr>
+        </tbody>
+      </table>
+
+      <div class="example-box">
+        <strong>Videodaki örnek:</strong> Jesse Rogers, Apex üzerinde $2.000 minimum çekim (payout) x 20 hesap ile $40.000 potansiyelden ve toplamda $600M+ ödeme yapıldığından bahsediyor. Tek bir $2.000 çekim, değerlendirmeyi geçme + $80 aktivasyon ücretini ödedikten sonra $33'lık değerlendirmede 17 kez (hatta toplamda 60+) başarısız olmanı bile finanse edebilir.
+      </div>
+
+      <div class="quiz-box" data-quiz="1">
+        <h3>Mini Test</h3>
+        <div class="quiz-q">
+          <div>1. $50.000 hesabın gün içinde açık kârla $51.000'e çıkıp işlemi $50.200'da kapatırsan, $2.500 kayan drawdown tabanın nereye gelir?</div>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-ok="0">$47.700</button>
+            <button type="button" class="quiz-opt" data-ok="1">$48.500 (gerçekleşmemiş zirve olan $51.000'e göre sabitlenir)</button>
+            <button type="button" class="quiz-opt" data-ok="0">$47.500</button>
+          </div>
+          <div class="quiz-fb"></div>
+        </div>
+        <div class="quiz-q">
+          <div>2. Tutarlılık kuralı (Consistency Rule) neyi sınırlar?</div>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-ok="1">Tek bir iyi günün toplam kârın belirli bir yüzdesini (%40-%50) aşmasını</button>
+            <button type="button" class="quiz-opt" data-ok="0">Günde sadece 1 dakika işlem yapmanı</button>
+            <button type="button" class="quiz-opt" data-ok="0">Stop loss kullanmanı</button>
+          </div>
+          <div class="quiz-fb"></div>
+        </div>
+      </div>
+
+      <div class="source-links">
+        Kaynak: <a href="https://www.youtube.com/watch?v=3zdoq7RC79E" target="_blank" rel="noopener">Easiest Way to Trade Prop Firms in 2026</a>
+      </div>
+    </section>
+
+    <section class="module" id="mod-2">
+      <div class="mod-head">
+        <div>
+          <div class="mod-tag">Modül 2</div>
+          <h2>Drawdown Shield (4 Kademeli Kalkan) ve MNQ Hesaplayıcı</h2>
+        </div>
+        <label class="done-label"><input type="checkbox" data-done="2"> Tamamladım</label>
+      </div>
+      <div class="split">
+        <div>
+          <p>Prop firmalarda elenmenin bir numaralı sebebi her işlemde aynı yüksek riski alıp 4–5 kayıpta hesabı patlatmaktır. Jesse'nin <strong>Drawdown Shield</strong> sistemi bunu çözer:</p>
+          <p>Kademe 1'de işlem başına $500 riske edersin (3 kazançla $3.000 hedefe ulaşırsın). Zirve bakiyeden 2 kayıp yaşarsan riski Kademe 2'ye düşürürsün; 2 kayıp daha olursa Kademe 3'e, sonra $100'lık Kademe 4'e inersin. Böylece hesabın patlaması için <strong>ardışık 11 kayıp</strong> gerekir!</p>
+          <p><strong>MNQ Kontrat Formülü:</strong> Mikro Nasdaq (MNQ) puan başına $2 değerindedir. Her zaman <code>Kontrat = Aşağı Yuvarla(Risk Kademesi / (Stop Puanı × 2))</code> formülünü kullan ve asla yukarı yuvarlama.</p>
+          <p>Ölçekleme kuralı: 20 hesabı birbirine bağlamadan önce mutlaka <strong>tek bir hesapta ilk çekimine (payout)</strong> ulaş.</p>
+        </div>
+        <div class="visual-box">
+          <div class="calc-grid">
+            <div class="calc-field">
+              <label for="tierSelect">Risk Kademesi (Drawdown Shield)</label>
+              <select id="tierSelect">
+                <option value="500">Kademe 1 — $500 / işlem (Zirve)</option>
+                <option value="350">Kademe 2 — $350 / işlem (2 kayıp sonrası)</option>
+                <option value="200">Kademe 3 — $200 / işlem (4 kayıp sonrası)</option>
+                <option value="100">Kademe 4 — $100 / işlem (6+ kayıp sonrası)</option>
+              </select>
+            </div>
+            <div class="calc-field">
+              <label for="stopInput">Stop Mesafesi (MNQ Puanı)</label>
+              <input type="number" id="stopInput" min="5" max="150" step="0.25" value="27.5">
+            </div>
+          </div>
+          <div class="svg-wrap" id="svgMod2"></div>
+          <div class="calc-result" id="calcOut"></div>
+          <div class="svg-note">temsili hesaplama, gerçek piyasa kayması hariç</div>
+        </div>
+      </div>
+
+      <div class="example-box">
+        <strong>Videodaki örnekler:</strong> Stop mesafen 27,5 puansa kontrat başına risk 27,5 × $2 = $55 olur; $500 / $55 = 9,09 yani <strong>9 MNQ kontratı</strong> ($495 risk). Stop mesafen 45,25 puansa kontrat başı ~$90 risk çıkar; $500 / $90 = 5,55 ama aşağı yuvarlayarak <strong>5 MNQ kontratı</strong> ($455 risk) açarsın.
+      </div>
+
+      <div class="important-box">
+        <strong>Önemli:</strong> Bir üst risk kademesine ancak ve ancak hesapta <strong>yeni bir zirve bakiye (new peak balance)</strong> gördüğünde çıkabilirsin; tek bir kazançla hemen Kademe 1'e atlama.
+      </div>
+
+      <div class="quiz-box" data-quiz="2">
+        <h3>Mini Test</h3>
+        <div class="quiz-q">
+          <div>1. Drawdown Shield stratejisi $2.500 kayan drawdown içinde toplam kaç ardışık kayba dayanacak şekilde tasarlanmıştır?</div>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-ok="0">3 ardışık kayıp</button>
+            <button type="button" class="quiz-opt" data-ok="1">11 ardışık kayıp</button>
+            <button type="button" class="quiz-opt" data-ok="0">5 ardışık kayıp</button>
+          </div>
+          <div class="quiz-fb"></div>
+        </div>
+        <div class="quiz-q">
+          <div>2. $500 risk kademesinde 50 puanlık stop koyarsan kaç MNQ kontratı açmalısın? (MNQ = $2/puan)</div>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-ok="1">5 kontrat (50 × $2 = $100/kontrat -> $500 / $100 = 5)</button>
+            <button type="button" class="quiz-opt" data-ok="0">10 kontrat</button>
+            <button type="button" class="quiz-opt" data-ok="0">1 kontrat</button>
+          </div>
+          <div class="quiz-fb"></div>
+        </div>
+      </div>
+
+      <div class="source-links">
+        Kaynak: <a href="https://www.youtube.com/watch?v=3zdoq7RC79E" target="_blank" rel="noopener">Easiest Way to Trade Prop Firms in 2026</a>
+      </div>
+    </section>
+
+    <section class="module" id="mod-3">
+      <div class="mod-head">
+        <div>
+          <div class="mod-tag">Modül 3</div>
+          <h2>Hızlı Öğrenme, Önem Yasası ve Acil Durum Freni</h2>
+        </div>
+        <label class="done-label"><input type="checkbox" data-done="3"> Tamamladım</label>
+      </div>
+      <div class="split">
+        <div>
+          <p><strong>Önem Yasası (Law of Importance):</strong> Bir sonuca ne kadar çok anlam ve stres yüklersen beynin amigdala tepkisi verir ve donarsın. Bu yüzden birçok kişi <em>Üretken Erteleme</em> (sürekli yeni video izleyip ilerlediğini sanma ama asla işlem açmama) tuzağına düşer.</p>
+          <p><strong>Kara Kutu Tuzağı:</strong> Henüz 100 günlüklenmiş işlemin yokken "psikolojim bozuk" deme. Önce 3 soruyu netleştir: Nerede iş yapacağım? Hangi onayı bekleyeceğim? İşlemi nasıl yöneteceğim?</p>
+          <p><strong>7 Günlük Egzersiz:</strong> 1 hafta boyunca yeni trading videosu izlemeyi tamamen kes (bilgi diyeti). Sadece 1 piyasa, 1 kurulum ve 1 mikro kontratla işlem yap; işlem kapanır kapanmaz ne hissettiğini yaz.</p>
+          <p><strong>Acil Durum Freni (Circuit Breaker):</strong> Kalbin hızlanıp intikam işlemi açmak istediğinde masadan kalk; 4-4-4-4 Kutu Nefesi veya Andrew Huberman'ın <strong>Fizyolojik İç Çekişi</strong> (burundan derin nefes + üstüne keskin kısa nefes + ağızdan uzun veriş, 3 kez) ile sinir sistemini sıfırla.</p>
+        </div>
+        <div class="visual-box">
+          <div class="btn-group" id="m3Btns">
+            <button type="button" class="active" data-m3="sigh">Fizyolojik İç Çekiş</button>
+            <button type="button" class="m3-btn" data-m3="bottleneck">Fabrika Darboğazı</button>
+          </div>
+          <div class="svg-wrap" id="svgMod3"></div>
+          <p id="m3Desc" style="margin-top:10px; font-size:14px; font-weight:600;"></p>
+          <div class="svg-note">temsili, gerçek veri değil</div>
+        </div>
+      </div>
+
+      <div class="quiz-box" data-quiz="3">
+        <h3>Mini Test</h3>
+        <div class="quiz-q">
+          <div>1. "Üretken Erteleme" (Productive Procrastination) nedir?</div>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-ok="1">Sürekli yeni eğitim videosu izleyip öğreniyormuş gibi hissetmek ama uygulama yapmamak</button>
+            <button type="button" class="quiz-opt" data-ok="0">Günde 100 işlem açmak</button>
+            <button type="button" class="quiz-opt" data-ok="0">Hafta sonu dinlenmek</button>
+          </div>
+          <div class="quiz-fb"></div>
+        </div>
+        <div class="quiz-q">
+          <div>2. Fizyolojik İç Çekiş (Physiological Sigh) tekniği nasıl uygulanır?</div>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-ok="0">Nefesini 1 dakika tutarak</button>
+            <button type="button" class="quiz-opt" data-ok="1">Burundan derin nefes + üstüne keskin kısa bir ek nefes + ağızdan uzun veriş (3 tekrar)</button>
+            <button type="button" class="quiz-opt" data-ok="0">Hızlı hızlı nefes alıp vererek</button>
+          </div>
+          <div class="quiz-fb"></div>
+        </div>
+      </div>
+
+      <div class="source-links">
+        Kaynak: <a href="https://www.youtube.com/watch?v=OkQU95OlUps" target="_blank" rel="noopener">How To Learn Trading So Fast It Feels ILLEGAL</a>
+      </div>
+    </section>
+
+    <section class="module" id="mod-4">
+      <div class="mod-head">
+        <div>
+          <div class="mod-tag">Modül 4</div>
+          <h2>Lollapalooza Etkisi ve Eğer-O Zaman Programlama</h2>
+        </div>
+        <label class="done-label"><input type="checkbox" data-done="4"> Tamamladım</label>
+      </div>
+      <div class="split">
+        <div>
+          <p>Charlie Munger'ın <strong>Lollapalooza Etkisi</strong> dediğine göre büyük hatalar tek bir korkudan değil, üç korkunun aynı anda üstüne çullanmasından doğar: para kaybetme korkusu, fırsatı kaçırma (FOMO) ve acıdan kaçma. Beynin bunu fiziksel hayatta kalma tehdidi sanır.</p>
+          <p><strong>Baskıyı Kaldır:</strong> 6 aylık yaşam giderini kenara koymadan mevcut işini bırakma. Masanın yanında kağıt-kalem tut; bir dürtü geldiğinde duygunun adını yazarak his ile tıklama arasına boşluk koy.</p>
+          <p><strong>Eğer-O Zaman Programlama:</strong> "Eğer art arda 2 kayıp yaşarsam, o zaman platformu kapatıp günü bitiririm" gibi esnemeyen kurallar yaz. <strong>İyi Gün</strong> tanımını değiştir: kırmızı kapatsan bile plana ve riske %100 uyduysan o gün başarılıdır; kural bozup kâr ettiğin işlem ise gelecekteki büyük patlamanın provasıdır (2. ve 3. derece sonuç).</p>
+        </div>
+        <div class="visual-box">
+          <div class="svg-wrap" id="svgMod4"></div>
+          <div class="step-controls">
+            <button type="button" id="m4Prev">Geri</button>
+            <button type="button" id="m4Next">İleri</button>
+            <span class="step-counter" id="m4Count">1 / 3</span>
+          </div>
+          <p id="m4Caption" style="margin-top:10px; font-size:14px; font-weight:600;"></p>
+          <div class="svg-note">temsili, gerçek veri değil</div>
+        </div>
+      </div>
+
+      <div class="concept-grid">
+        <div class="concept-card">
+          <strong>1. Kayıp Sonrası 5 Soru</strong>
+          Neden girdim? Kurallara uydu mu? Hangi kuralı bozdum? Yarın aynısını açar mıydım?
+        </div>
+        <div class="concept-card">
+          <strong>2. Netlik vs Psikoloji</strong>
+          3–5 adımlı net planın ve 100 işlem verin yoksa sorunun psikoloji değil netliktir.
+        </div>
+        <div class="concept-card">
+          <strong>3. 2. Derece Sonuç</strong>
+          Kural bozarak kazanmak beynine "kuralsızlık ödüllendirilir" mesajı verir.
+        </div>
+      </div>
+
+      <div class="quiz-box" data-quiz="4">
+        <h3>Mini Test</h3>
+        <div class="quiz-q">
+          <div>1. Charlie Munger'ın Lollapalooza Etkisi trading'de neyi ifade eder?</div>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-ok="1">Para kaybetme, FOMO ve acıdan kaçma korkularının aynı anda birleşip karar kalitesini yıkmasını</button>
+            <button type="button" class="quiz-opt" data-ok="0">Sadece sabah seansında kazanmayı</button>
+            <button type="button" class="quiz-opt" data-ok="0">Hacim profilini</button>
+          </div>
+          <div class="quiz-fb"></div>
+        </div>
+        <div class="quiz-q">
+          <div>2. Kural bozarak kâr ettiğin bir işlem neden tehlikelidir?</div>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-ok="0">Broker komisyonu yüksek olduğu için</button>
+            <button type="button" class="quiz-opt" data-ok="1">Kötü alışkanlığı ödüllendirip gelecekte hesap patlatmana zemin hazırladığı için</button>
+            <button type="button" class="quiz-opt" data-ok="0">Grafiği bozduğu için</button>
+          </div>
+          <div class="quiz-fb"></div>
+        </div>
+      </div>
+
+      <div class="source-links">
+        Kaynaklar: <a href="https://www.youtube.com/watch?v=ps1tFKPpHmQ" target="_blank" rel="noopener">How I Reprogrammed My Mind</a> · <a href="https://www.youtube.com/watch?v=TTcizgmaEPw" target="_blank" rel="noopener">Lollapalooza Effect</a>
+      </div>
+    </section>
+
+    <section class="glossary">
+      <h2>Bölüm Sözlüğü</h2>
+      <input type="text" class="search-input" id="glossSearch" placeholder="Terim ara (ör. drawdown, kalkan, lollapalooza)...">
+      <div class="glossary-list" id="glossList"></div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <strong>Profitable Trader Kursu — Bölüm 6 / 6</strong>
+      <div style="font-size:13px; color:#a1a9c0; margin-top:4px;">Kaynak: Jesse Rogers (Casper Trading) eğitim serisi. Bu içerik yalnızca eğitim amaçlıdır, yatırım tavsiyesi değildir.</div>
+    </div>
+    <div class="footer-nav">
+      <a class="footer-btn" href="bolum-5.html">Önceki: Bölüm 5</a>
+      <a class="footer-btn" href="index.html">Ana Sayfa</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const PREFIX = 'b6_';
+  const body = document.body;
+  const themeBtn = document.getElementById('themeBtn');
+
+  function getStored(k, def) {
+    try { return localStorage.getItem(PREFIX + k) || def; } catch(e) { return def; }
+  }
+  function setStored(k, v) {
+    try { localStorage.setItem(PREFIX + k, v); } catch(e) {}
+  }
+
+  function applyTheme(t) {
+    if (t === 'dark') {
+      body.setAttribute('data-theme', 'dark');
+      themeBtn.textContent = 'Açık Tema';
+    } else {
+      body.removeAttribute('data-theme');
+      themeBtn.textContent = 'Koyu Tema';
+    }
+    drawAll();
+  }
+  const savedTheme = getStored('theme', 'light');
+  themeBtn.addEventListener('click', () => {
+    const next = body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    setStored('theme', next);
+    applyTheme(next);
+  });
+
+  function cssVar(name) {
+    return getComputedStyle(body).getPropertyValue(name).trim();
+  }
+
+  const checks = document.querySelectorAll('input[data-done]');
+  function updateProgress() {
+    let done = 0;
+    checks.forEach(c => {
+      const id = c.getAttribute('data-done');
+      const nav = document.querySelector(`[data-nav="${id}"]`);
+      if (c.checked) { done++; if (nav) nav.classList.add('done'); }
+      else { if (nav) nav.classList.remove('done'); }
+    });
+    document.getElementById('progressText').textContent = `${done} / ${checks.length} modül tamamlandı`;
+    document.getElementById('progressFill').style.width = `${(done / checks.length) * 100}%`;
+  }
+  checks.forEach(c => {
+    const id = c.getAttribute('data-done');
+    c.checked = getStored('mod_' + id, '0') === '1';
+    c.addEventListener('change', () => {
+      setStored('mod_' + id, c.checked ? '1' : '0');
+      updateProgress();
+    });
+  });
+  updateProgress();
+
+  document.querySelectorAll('.quiz-q').forEach(q => {
+    const opts = q.querySelectorAll('.quiz-opt');
+    const fb = q.querySelector('.quiz-fb');
+    opts.forEach(btn => {
+      btn.addEventListener('click', () => {
+        opts.forEach(b => b.classList.remove('correct', 'wrong'));
+        if (btn.getAttribute('data-ok') === '1') {
+          btn.classList.add('correct');
+          fb.style.color = cssVar('--blue');
+          fb.textContent = 'Doğru! Risk ve zihin kuralını tam oturtmuşsun.';
+        } else {
+          btn.classList.add('wrong');
+          fb.style.color = cssVar('--warm');
+          fb.textContent = 'Yanlış. Modül açıklamasını tekrar kontrol et.';
+        }
+      });
+    });
+  });
+
+  const terms = [
+    ['Prop Firm', 'Fonlu Hesap Şirketi', 'Küçük bir değerlendirme ücretiyle sana $50k+ sermaye sağlayan ve kârı paylaşan şirket.'],
+    ['Trailing Drawdown', 'Kayan Zarar Limiti', 'Gerçekleşmemiş en yüksek bakiyeni takip eden ve asla aşağı inmeyen hesap patlama sınırı.'],
+    ['Consistency Rule', 'Tutarlılık Kuralı', 'Tek bir günün toplam kâr içindeki payını %40-%50 ile sınırlayan kural.'],
+    ['Drawdown Shield', '4 Kademeli Kalkan', 'Ardışık 2 kayıpta riski kademeli düşürerek 11 kayba kadar dayanıklılık sağlayan sistem.'],
+    ['MNQ', 'Mikro Nasdaq Vadeli', 'Puan başına $2 hareket eden küçük kontrat; hassas risk yönetimi sağlar.'],
+    ['Law of Importance', 'Önem Yasası', 'Sonuca aşırı önem yükledikçe stresin artması ve karar kalitesinin düşmesi.'],
+    ['Physiological Sigh', 'Fizyolojik İç Çekiş', 'Çift burun nefesi + uzun ağız verişi ile kalp atışını hızla düşüren teknik.'],
+    ['Lollapalooza Etkisi', 'Üçlü Korku Sarmalı', 'Para kaybetme, FOMO ve acıdan kaçmanın aynı anda birleşip hata yaptırması.']
+  ];
+  const glossList = document.getElementById('glossList');
+  const glossSearch = document.getElementById('glossSearch');
+  function renderGlossary(q) {
+    const f = q.trim().toLowerCase();
+    glossList.innerHTML = terms
+      .filter(t => t.some(x => x.toLowerCase().includes(f)))
+      .map(t => `<div class="glossary-item"><strong>${t[0]} — ${t[1]}</strong><div style="font-size:14px; color:var(--muted); margin-top:4px;">${t[2]}</div></div>`)
+      .join('');
+  }
+  glossSearch.addEventListener('input', e => renderGlossary(e.target.value));
+  renderGlossary('');
+
+  function makeSvg(w, h, inner) {
+    return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" xmlns="http://www.w3.org/2000/svg" style="display:block;font-family:Overpass,sans-serif;">${inner}</svg>`;
+  }
+  function label(x, y, txt, color, anchor='middle') {
+    const bg = cssVar('--panel');
+    return `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="13" font-weight="700" fill="${color}" stroke="${bg}" stroke-width="3" paint-order="stroke">${txt}</text>`;
+  }
+
+  let heroMode = 'prop';
+  const heroDescs = {
+    prop: 'Kayan Drawdown açık kârının zirvesine kilitlenir; kârı almadan geri verirsen tamponun daralır.',
+    shield: 'Her 2 kayıpta risk kademesini düşürerek $2.500 limit içinde tam 11 kayba dayanabilirsin.',
+    mind: 'Duygu yükseldiğinde Circuit Breaker çalıştır: masadan kalk ve 3 kez fizyolojik iç çekiş yap.'
+  };
+  document.querySelectorAll('#heroModeBtns button').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#heroModeBtns button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      heroMode = b.getAttribute('data-hero');
+      drawHero();
+    });
+  });
+
+  function drawHero() {
+    const wrap = document.getElementById('heroSvgWrap');
+    const w = Math.max(300, wrap.clientWidth || 600);
+    const h = 210;
+    const tx = cssVar('--text'), bl = cssVar('--blue'), wm = cssVar('--warm'), ac = cssVar('--accent'), bd = cssVar('--band');
+    let svg = `<rect x="10" y="15" width="${w-20}" height="${h-30}" rx="8" fill="${bd}" opacity="0.3"/>`;
+    if (heroMode === 'prop') {
+      svg += `<polyline points="40,145 ${w*0.4},50 ${w*0.8},110" fill="none" stroke="${bl}" stroke-width="4"/>`;
+      svg += `<polyline points="40,175 ${w*0.4},95 ${w*0.8},95" fill="none" stroke="${ac}" stroke-width="3" stroke-dasharray="6,4"/>`;
+      svg += label(w*0.4, 38, 'Zirve: $51.000', bl);
+      svg += label(w*0.8, 130, 'Kapanış: $50.200', tx, 'end');
+      svg += label(w*0.62, 85, 'Taban Sabit: $48.500', ac);
+    } else if (heroMode === 'shield') {
+      const bars = [
+        {t:'K1: $500', p:0.9, c:bl},
+        {t:'K2: $350', p:0.65, c:bl},
+        {t:'K3: $200', p:0.42, c:ac},
+        {t:'K4: $100', p:0.25, c:wm}
+      ];
+      bars.forEach((b, i) => {
+        const y = 38 + i*40;
+        const bw = (w - 180) * b.p;
+        svg += `<rect x="130" y="${y}" width="${bw}" height="24" rx="4" fill="${b.c}"/>`;
+        svg += label(120, y+17, b.t, tx, 'end');
+      });
+    } else {
+      const cx = w/2;
+      svg += `<circle cx="${cx}" cy="105" r="64" fill="none" stroke="${bl}" stroke-width="4"/>`;
+      svg += `<circle cx="${cx}" cy="105" r="40" fill="${bl}" opacity="0.22"/>`;
+      svg += label(cx, 95, 'Circuit Breaker', ac);
+      svg += label(cx, 118, '3x Fizyolojik İç Çekiş', tx);
+    }
+    wrap.innerHTML = makeSvg(w, h, svg);
+    document.getElementById('heroDesc').textContent = heroDescs[heroMode];
+  }
+
+  let m1Step = 0;
+  const m1Steps = [
+    '1 / 3: $50.000 başlangıçta $2.500 kayan drawdown tabanı $47.500 seviyesindedir.',
+    '2 / 3: İşlem açıkken bakiye $51.000 olursa taban otomatik $48.500 seviyesine yükselir.',
+    '3 / 3: İşlemi $50.200 da kapatsan bile taban $48.500 da kalır; artık $1.700 tamponun vardır.'
+  ];
+  function drawMod1() {
+    const wrap = document.getElementById('svgMod1');
+    const w = Math.max(260, wrap.clientWidth || 360);
+    const h = 210;
+    const bl = cssVar('--blue'), ac = cssVar('--accent'), tx = cssVar('--text'), ln = cssVar('--line');
+    let svg = `<line x1="25" y1="180" x2="${w-25}" y2="180" stroke="${ln}" stroke-width="2"/>`;
+    if (m1Step === 0) {
+      svg += `<circle cx="70" cy="95" r="8" fill="${bl}"/>`;
+      svg += `<line x1="30" y1="150" x2="${w-30}" y2="150" stroke="${ac}" stroke-width="3" stroke-dasharray="5,4"/>`;
+      svg += label(75, 78, 'Bakiye $50.000', bl, 'start');
+      svg += label(w/2, 140, 'Taban $47.500', ac);
+    } else if (m1Step === 1) {
+      svg += `<polyline points="50,95 ${w*0.5},42" fill="none" stroke="${bl}" stroke-width="4"/>`;
+      svg += `<polyline points="50,150 ${w*0.5},112" fill="none" stroke="${ac}" stroke-width="3" stroke-dasharray="5,4"/>`;
+      svg += label(w*0.5, 30, 'Açık Zirve $51.000', bl);
+      svg += label(w*0.5, 130, 'Taban $48.500 oldu', ac);
+    } else {
+      svg += `<polyline points="40,95 ${w*0.45},42 ${w*0.85},82" fill="none" stroke="${bl}" stroke-width="4"/>`;
+      svg += `<polyline points="40,150 ${w*0.45},112 ${w*0.85},112" fill="none" stroke="${ac}" stroke-width="3" stroke-dasharray="5,4"/>`;
+      svg += label(w*0.85, 70, 'Kapanış $50.200', tx, 'end');
+      svg += label(w*0.65, 132, 'Kalan Tampon: $1.700', ac);
+    }
+    wrap.innerHTML = makeSvg(w, h, svg);
+    document.getElementById('m1Count').textContent = `${m1Step+1} / 3`;
+    document.getElementById('m1Caption').textContent = m1Steps[m1Step];
+  }
+  document.getElementById('m1Prev').addEventListener('click', () => { m1Step = (m1Step + 2) % 3; drawMod1(); });
+  document.getElementById('m1Next').addEventListener('click', () => { m1Step = (m1Step + 1) % 3; drawMod1(); });
+
+  const tierSelect = document.getElementById('tierSelect');
+  const stopInput = document.getElementById('stopInput');
+  function drawMod2() {
+    const tier = parseFloat(tierSelect.value) || 500;
+    const stop = Math.max(1, parseFloat(stopInput.value) || 27.5);
+    const perContract = stop * 2;
+    const contracts = Math.floor(tier / perContract);
+    const actualRisk = contracts * perContract;
+    const pct = Math.min(100, (actualRisk / tier) * 100);
+
+    const wrap = document.getElementById('svgMod2');
+    const w = Math.max(260, wrap.clientWidth || 360);
+    const h = 150;
+    const bl = cssVar('--blue'), wm = cssVar('--warm'), ac = cssVar('--accent'), ln = cssVar('--line'), tx = cssVar('--text');
+    let svg = `<rect x="20" y="45" width="${w-40}" height="32" rx="6" fill="${ln}"/>`;
+    const fillW = ((w - 40) * pct) / 100;
+    svg += `<rect x="20" y="45" width="${fillW}" height="32" rx="6" fill="${contracts > 0 ? bl : wm}"/>`;
+    svg += label(20, 34, `Kademe Limiti: $${tier}`, tx, 'start');
+    svg += label(w/2, 108, contracts > 0 ? `${contracts} MNQ Kontrat (Gerçek Risk: $${actualRisk.toFixed(2)})` : 'Stop çok geniş! Kademe riskini aşıyor.', contracts > 0 ? ac : wm);
+    wrap.innerHTML = makeSvg(w, h, svg);
+
+    document.getElementById('calcOut').textContent = contracts > 0
+      ? `Sonuç: ${contracts} MNQ kontrat aç (Kontrat başı $${perContract.toFixed(2)} risk, toplam $${actualRisk.toFixed(2)}).`
+      : `Sonuç: 0 kontrat — ${stop} puanlık stop ($${perContract.toFixed(2)}/kontrat) seçili $${tier} kademesini aşıyor.`;
+  }
+  tierSelect.addEventListener('change', drawMod2);
+  stopInput.addEventListener('input', drawMod2);
+
+  let m3Mode = 'sigh';
+  const m3Descs = {
+    sigh: '1) Burundan derin nefes -> 2) Üstüne kısa keskin ek nefes -> 3) Ağızdan yavaşça ver (3 kez).',
+    bottleneck: 'Her işlemci bir fabrika gibidir: Strateji, Risk veya Duygu halkalarından en zayıfı sonucu belirler.'
+  };
+  document.querySelectorAll('#m3Btns button').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#m3Btns button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      m3Mode = b.getAttribute('data-m3');
+      drawMod3();
+    });
+  });
+  function drawMod3() {
+    const wrap = document.getElementById('svgMod3');
+    const w = Math.max(260, wrap.clientWidth || 360);
+    const h = 210;
+    const bl = cssVar('--blue'), ac = cssVar('--accent'), wm = cssVar('--warm'), tx = cssVar('--text');
+    let svg = '';
+    if (m3Mode === 'sigh') {
+      svg += `<polyline points="25,155 ${w*0.32},65 ${w*0.44},38 ${w*0.88},155" fill="none" stroke="${bl}" stroke-width="4"/>`;
+      svg += label(w*0.2, 100, '1. Derin', bl);
+      svg += label(w*0.45, 25, '2. Ek Nefes', ac);
+      svg += label(w*0.72, 100, '3. Uzun Veriş', tx);
+    } else {
+      const bw = (w - 80) / 3;
+      const items = [
+        {t:'Strateji', c:bl, y:60},
+        {t:'Risk', c:bl, y:60},
+        {t:'Duygu (Darboğaz)', c:wm, y:110}
+      ];
+      items.forEach((it, i) => {
+        const x = 25 + i * (bw + 15);
+        svg += `<rect x="${x}" y="${it.y}" width="${bw}" height="${170-it.y}" rx="6" fill="${it.c}"/>`;
+        svg += label(x + bw/2, it.y - 10, it.t, it.c);
+      });
+    }
+    wrap.innerHTML = makeSvg(w, h, svg);
+    document.getElementById('m3Desc').textContent = m3Descs[m3Mode];
+  }
+
+  let m4Step = 0;
+  const m4Steps = [
+    '1 / 3: Lollapalooza Etkisi: Para kaybetme korkusu + FOMO + acıdan kaçma aynı anda beyni kilitler.',
+    '2 / 3: Masada kağıt-kalemle duygunun adını yaz; his ile mouse tıklaması arasına boşluk koy.',
+    '3 / 3: Eğer-O Zaman kuralları: "Eğer 2 kayıp olursa, o zaman gün biter." İyi gün = plana uyum.'
+  ];
+  function drawMod4() {
+    const wrap = document.getElementById('svgMod4');
+    const w = Math.max(260, wrap.clientWidth || 360);
+    const h = 210;
+    const bl = cssVar('--blue'), ac = cssVar('--accent'), wm = cssVar('--warm'), tx = cssVar('--text');
+    let svg = '';
+    if (m4Step === 0) {
+      svg += `<circle cx="${w*0.35}" cy="85" r="36" fill="${wm}" opacity="0.35"/>`;
+      svg += `<circle cx="${w*0.65}" cy="85" r="36" fill="${ac}" opacity="0.35"/>`;
+      svg += `<circle cx="${w*0.5}" cy="130" r="36" fill="${wm}" opacity="0.45"/>`;
+      svg += label(w*0.35, 85, 'Kayıp Korkusu', tx);
+      svg += label(w*0.65, 85, 'FOMO', tx);
+      svg += label(w*0.5, 135, 'Acıdan Kaçma', ac);
+    } else if (m4Step === 1) {
+      svg += `<rect x="25" y="75" width="${w*0.28}" height="52" rx="8" fill="${wm}"/>`;
+      svg += `<rect x="${w*0.38}" y="65" width="${w*0.24}" height="72" rx="8" fill="${ac}"/>`;
+      svg += `<rect x="${w*0.67}" y="75" width="${w*0.28}" height="52" rx="8" fill="${bl}"/>`;
+      svg += label(25 + w*0.14, 105, 'Dürtü', '#fff');
+      svg += label(w*0.5, 105, 'Not Al / Dur', '#fff');
+      svg += label(w*0.81, 105, 'Bilinçli Karar', '#fff');
+    } else {
+      svg += `<rect x="30" y="45" width="${w-60}" height="48" rx="8" fill="${bl}"/>`;
+      svg += `<rect x="30" y="115" width="${w-60}" height="48" rx="8" fill="${ac}"/>`;
+      svg += label(w/2, 74, 'EĞER: Art arda 2 kayıp gelirse', '#fff');
+      svg += label(w/2, 144, 'O ZAMAN: Platformu kapat ve günü bitir', '#fff');
+    }
+    wrap.innerHTML = makeSvg(w, h, svg);
+    document.getElementById('m4Count').textContent = `${m4Step+1} / 3`;
+    document.getElementById('m4Caption').textContent = m4Steps[m4Step];
+  }
+  document.getElementById('m4Prev').addEventListener('click', () => { m4Step = (m4Step + 2) % 3; drawMod4(); });
+  document.getElementById('m4Next').addEventListener('click', () => { m4Step = (m4Step + 1) % 3; drawMod4(); });
+
+  function drawAll() {
+    drawHero();
+    drawMod1();
+    drawMod2();
+    drawMod3();
+    drawMod4();
+  }
+
+  const ro = new ResizeObserver(() => drawAll());
+  ['heroSvgWrap', 'svgMod1', 'svgMod2', 'svgMod3', 'svgMod4'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) ro.observe(el);
+  });
+
+  applyTheme(savedTheme);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bölüm 5: Emir Akışı, Kutu Teorisi ve 1 Sayfalık Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f7fb; --text: #181d2c; --muted: #525a70; --band: #ccd3ec; --band-light: #e9ecf7;
+  --panel: #ffffff; --line: #d6dae8; --warm: #a8551b; --accent: #d6127e; --blue: #1c6d88;
+  --btn-bg: #ffffff; --btn-text: #181d2c; --btn-active-bg: #181d2c; --btn-active-text: #f6f7fb;
+}
+[data-theme="dark"] {
+  --bg: #121622; --text: #e6e9f4; --muted: #a1a9c0; --band: #232c4a; --band-light: #192036;
+  --panel: #181d2d; --line: #2f3856; --warm: #e0925a; --accent: #ff5aab; --blue: #62c3de;
+  --btn-bg: #181d2d; --btn-text: #e6e9f4; --btn-active-bg: #e6e9f4; --btn-active-text: #121622;
+}
+* { box-sizing: border-box; }
+html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:'Overpass',sans-serif; font-size:16px; line-height:1.6; overflow-x:hidden; }
+.wrap { max-width:1180px; margin:0 auto; padding:0 20px; }
+h1, h2, h3 { font-weight:800; line-height:1.08; margin:0 0 14px 0; }
+h1 { font-size:clamp(28px,4.5vw,46px); } h2 { font-size:clamp(24px,3vw,34px); } h3 { font-size:20px; font-weight:700; }
+p { max-width:68ch; margin:0 0 14px 0; } a { color:var(--blue); text-decoration:underline; }
+.top-band { background:var(--band); padding:28px 0 32px 0; border-bottom:1px solid var(--line); }
+.top-bar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:20px; flex-wrap:wrap; }
+.series-label { font-weight:700; font-size:15px; }
+.theme-btn, button { min-height:44px; padding:10px 16px; border-radius:8px; border:1px solid var(--text); background:var(--btn-bg); color:var(--btn-text); font-family:inherit; font-size:15px; font-weight:600; cursor:pointer; }
+button.active { background:var(--btn-active-bg); color:var(--btn-active-text); }
+.hero-grid { display:grid; grid-template-columns:1.5fr 1fr; gap:24px; align-items:start; }
+.meta-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+.meta-pill { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px 12px; font-size:14px; font-weight:600; }
+.info-card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px; }
+.color-key { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; font-size:14px; }
+.swatch-row { display:flex; align-items:center; gap:8px; }
+.swatch { width:16px; height:16px; border-radius:4px; flex-shrink:0; border:1px solid var(--line); }
+.hero-visual { margin-top:24px; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:18px; }
+.btn-group { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+.main-layout { display:grid; grid-template-columns:270px 1fr; gap:28px; padding:28px 0 48px 0; align-items:start; }
+.sidebar { position:sticky; top:16px; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px; }
+.progress-track { width:100%; height:10px; background:var(--band-light); border-radius:6px; overflow:hidden; margin:8px 0 14px 0; border:1px solid var(--line); }
+.progress-fill { height:100%; background:var(--blue); width:0%; transition:width 0.2s ease; }
+.nav-list { display:flex; flex-direction:column; gap:8px; }
+.nav-item { display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--text); text-decoration:none; font-size:14px; font-weight:600; min-height:44px; }
+.nav-dot { width:14px; height:14px; border-radius:50%; border:2px solid var(--muted); flex-shrink:0; }
+.nav-item.done .nav-dot { background:var(--blue); border-color:var(--blue); }
+.module { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:24px; margin-bottom:28px; }
+.mod-head { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap; border-bottom:1px solid var(--line); padding-bottom:14px; margin-bottom:18px; }
+.mod-tag { font-size:14px; font-weight:700; color:var(--blue); margin-bottom:4px; }
+.done-label { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:8px 14px; border-radius:8px; border:1px solid var(--text); cursor:pointer; font-weight:600; font-size:14px; background:var(--bg); }
+.done-label input { width:18px; height:18px; accent-color:var(--blue); }
+.split { display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:start; margin-bottom:18px; }
+.visual-box { background:var(--band-light); border:1px solid var(--line); border-radius:10px; padding:14px; }
+.svg-wrap { width:100%; min-height:220px; }
+.svg-note { font-size:13px; color:var(--muted); margin-top:6px; }
+.step-controls { display:flex; align-items:center; gap:10px; margin-top:10px; flex-wrap:wrap; }
+.step-counter { font-weight:700; font-size:14px; margin-left:auto; }
+.concept-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin:16px 0; }
+.concept-card { background:var(--band-light); border:1px solid var(--line); border-radius:8px; padding:14px; }
+.concept-card strong { display:block; margin-bottom:6px; font-size:15px; }
+.example-box { background:var(--bg); border-left:4px solid var(--blue); border-top:1px solid var(--line); border-right:1px solid var(--line); border-bottom:1px solid var(--line); border-radius:8px; padding:14px 16px; margin:14px 0; }
+.important-box { background:var(--bg); border-left:4px solid var(--accent); border-top:1px solid var(--line); border-right:1px solid var(--line); border-bottom:1px solid var(--line); border-radius:8px; padding:14px 16px; margin:14px 0; }
+table { width:100%; border-collapse:collapse; margin:16px 0; font-size:15px; }
+th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); }
+th { background:var(--band-light); font-weight:700; }
+.quiz-box { background:var(--band-light); border:1px solid var(--line); border-radius:10px; padding:16px; margin-top:18px; }
+.quiz-q { margin-bottom:16px; } .quiz-q:last-child { margin-bottom:0; }
+.quiz-opts { display:flex; flex-direction:column; gap:8px; margin-top:8px; }
+.quiz-opt { text-align:left; width:100%; }
+.quiz-opt.correct { background:var(--blue); color:#ffffff; border-color:var(--blue); }
+.quiz-opt.wrong { background:var(--warm); color:#ffffff; border-color:var(--warm); }
+.quiz-fb { margin-top:8px; font-size:14px; font-weight:600; }
+.source-links { margin-top:16px; padding-top:12px; border-top:1px solid var(--line); font-size:14px; color:var(--muted); }
+.glossary { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:24px; margin-bottom:36px; }
+.search-input { width:100%; max-width:420px; min-height:44px; padding:10px 14px; border-radius:8px; border:1px solid var(--text); background:var(--bg); color:var(--text); font-family:inherit; font-size:15px; margin-bottom:16px; }
+.glossary-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; }
+.glossary-item { background:var(--band-light); border:1px solid var(--line); border-radius:8px; padding:12px; }
+footer { background:#121622; color:#e6e9f4; padding:28px 0; border-top:1px solid #2f3856; }
+.footer-grid { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+.footer-nav { display:flex; gap:12px; flex-wrap:wrap; }
+.footer-btn { display:inline-flex; align-items:center; min-height:44px; padding:10px 16px; border-radius:8px; border:1px solid #62c3de; color:#e6e9f4; text-decoration:none; font-weight:600; }
+@media (max-width:900px) { .hero-grid,.main-layout,.split { grid-template-columns:1fr; } .sidebar { position:static; } .nav-list { flex-direction:row; overflow-x:auto; padding-bottom:6px; } .nav-item { white-space:nowrap; } }
+@media (max-width:600px) {
+  table,thead,tbody,th,td,tr { display:block; } thead { display:none; }
+  tr { background:var(--band-light); border:1px solid var(--line); border-radius:8px; padding:10px; margin-bottom:10px; }
+  td { border:none; padding:4px 0; } td::before { content:attr(data-label) ": "; font-weight:700; }
+}
+</style>
+</head>
+<body>
+<header class="top-band">
+  <div class="wrap">
+    <div class="top-bar">
+      <div class="series-label">Jesse Rogers (Casper Trading) — Bölüm 5 / 6</div>
+      <button type="button" class="theme-btn" id="themeBtn">Koyu Tema</button>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <h1>Emir Akışı, Kutu Teorisi ve 1 Sayfalık Plan</h1>
+        <p>10 sayfalık işlem planları seni harekete geçmekten alıkoyar; Jesse Rogers tüm kararlarını tek bir sayfaya sığdırır. Bu bölümde Emir Akışı (Order Flow) ile alıcı-satıcı emilimini okumayı ve 6 adımlık 1 sayfalık işlem planını öğreneceksin.</p>
+        <div class="meta-row">
+          <div class="meta-pill">3 Kaynak Video</div>
+          <div class="meta-pill">3 Modül</div>
+          <div class="meta-pill">4 İnteraktif Çizim</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <h3>Bölüm Bilgisi ve Renk Anlamları</h3>
+        <p style="font-size:14px; color:var(--muted); margin-bottom:8px;">Önkoşul: Bölüm 4 (Açık Artırma Teorisi ve Hacim Profili).</p>
+        <div class="color-key">
+          <div class="swatch-row"><span class="swatch" style="background:var(--band);"></span><span>Denge Kutusu / Merdiven</span></div>
+          <div class="swatch-row"><span class="swatch" style="background:var(--warm);"></span><span>Tuzak / Emir Emici</span></div>
+          <div class="swatch-row"><span class="swatch" style="background:var(--blue);"></span><span>Kabul / İz Süren Stop</span></div>
+          <div class="swatch-row"><span class="swatch" style="background:var(--accent);"></span><span>2. Bacak / Tetikleyici</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="btn-group" id="heroBtns">
+        <button type="button" class="active" data-h="stair">Devam (Merdiven / Staircase)</button>
+        <button type="button" data-h="av">Dönüş (A ve V Şekli)</button>
+      </div>
+      <div class="svg-wrap" id="heroSvg"></div>
+      <p id="heroDesc" style="margin-top:10px; font-weight:600;"></p>
+      <div class="svg-note">temsili, gerçek veri değil</div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap main-layout">
+  <aside class="sidebar">
+    <div style="font-weight:700; font-size:15px;" id="progressText">0 / 3 modül tamamlandı</div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <nav class="nav-list">
+      <a class="nav-item" href="#mod-1" data-nav="1"><span class="nav-dot"></span>Modül 1: 3 Emir Akışı Numarası</a>
+      <a class="nav-item" href="#mod-2" data-nav="2"><span class="nav-dot"></span>Modül 2: 1 Sayfalık Plan (1-3)</a>
+      <a class="nav-item" href="#mod-3" data-nav="3"><span class="nav-dot"></span>Modül 3: Yönetim &amp; İnceleme (4-6)</a>
+    </nav>
+  </aside>
+
+  <main>
+    <section class="module" id="mod-1">
+      <div class="mod-head">
+        <div>
+          <div class="mod-tag">Modül 1</div>
+          <h2>3 Emir Akışı (Order Flow) Numarası</h2>
+        </div>
+        <label class="done-label"><input type="checkbox" data-done="1"> Tamamladım</label>
+      </div>
+      <div class="split">
+        <div>
+          <p>Footprint veya ısı haritası (heat map) gibi araçlar karmaşık görünse de hepsi tek bir soruya cevap verir: "Kontrol kimde?" Jesse Rogers bunu 3 numarayla özetler:</p>
+          <p><strong>1. Kutu Teorisi (Box Theory):</strong> Piyasa yatayda bir kutu (denge) kurar, hacim artışıyla dışına çıkıp PTV ile kabul edilirse bir sonraki kutuya merdiven gibi tırmanır. Her yeni kutuda stopunu bir önceki kutunun altına çekebilirsin.</p>
+          <p><strong>2. Gece Profili (Overnight Profile):</strong> Fiyat önceki günün değer alanından çok uzakta açılırsa 18:00–09:30 EST arasındaki gece profilini aç. Gece kâr edenlerin sabah açılışında kâr alması sahte bir sıçrama yaratır; gece LVN boşlukları asıl yön için tuzak bölgesidir.</p>
+          <p><strong>3. Başlangıç Noktası (Point of Origin):</strong> Büyük bir trendin başladığı kutu (ör. 30.500 GEX seviyesi) geri çekilmelerde pasif alıcıların yeniden yüklendiği (reloading) güçlü savunma noktasıdır.</p>
+        </div>
+        <div class="visual-box">
+          <div class="svg-wrap" id="svgM1"></div>
+          <div class="step-controls">
+            <button type="button" id="m1Prev">Geri</button>
+            <button type="button" id="m1Next">İleri</button>
+            <span class="step-counter" id="m1Count">1 / 3</span>
+          </div>
+          <p id="m1Cap" style="margin-top:10px; font-size:14px; font-weight:600;"></p>
+          <div class="svg-note">temsili, gerçek veri değil</div>
+        </div>
+      </div>
+
+      <div class="example-box">
+        <strong>Videodaki örnek:</strong> Gece profili (18:00-09:30) taktiğini uyguladığı bir günde Jesse, gece düşen piyasada sabah açılışında kâr realizasyonuyla gelen sahte yükselişin gece LVN seviyesinde durduğunu görüp satış açarak $43.000 kâr ettiğini gösteriyor.
+      </div>
+
+      <div class="source-links">
+        Kaynak: <a href="https://www.youtube.com/watch?v=G7omeXCjhbo" target="_blank" rel="noopener">3 Order Flow Tricks</a>
+      </div>
+    </section>
+
+    <section class="module" id="mod-2">
+      <div class="mod-head">
+        <div>
+          <div class="mod-tag">Modül 2</div>
+          <h2>1 Sayfalık İşlem Planı: Koşul, Bölge ve Tetikleyici</h2>
+        </div>
+        <label class="done-label"><input type="checkbox" data-done="2"> Tamamladım</label>
+      </div>
+      <div class="split">
+        <div>
+          <p>Aynı strateji bir hafta çalışıp sonraki hafta batırıyorsa sorun strateji değil, piyasa koşulunun değişmesidir. 1 Sayfalık Planın ilk 3 sorusu:</p>
+          <p><strong>1. Piyasa Koşulu (Condition):</strong> Önceki günün 09:30–16:00 RTH Değer Alanının (Value Area) üstünde açılırsak <em>Boğa</em>, altında açılırsak <em>Ayı</em>, içinde açılırsak <em>Testere/Yatay</em> bekleriz. Bunu sabah <strong>Gamma (GEX)</strong> raporuyla teyit ederiz.</p>
+          <p><strong>2. Bölgeler (Zones):</strong> İşlem aranacak sadece 4 yer vardır: Önceki günün VAH/VAL sınırları, LVN boşlukları, Değer Kenarları (Edge of Value) ve Gamma seviyeleri.</p>
+          <p><strong>3. Tetikleyici (Execution Trigger):</strong> Bölgeye ulaşınca <strong>Çaba vs Hareket</strong>e bak. Büyük alım kabarcıkları (Big Trades) geliyor ama fiyat yukarı gidemiyorsa pasif satıcılar onları emiyordur (Absorption). Dönüşte A veya V şeklinin 2. bacağı kırılınca girersin.</p>
+        </div>
+        <div class="visual-box">
+          <div class="svg-wrap" id="svgM2"></div>
+          <div class="step-controls">
+            <button type="button" id="m2Prev">Geri</button>
+            <button type="button" id="m2Next">İleri</button>
+            <span class="step-counter" id="m2Count">1 / 3</span>
+          </div>
+          <p id="m2Cap" style="margin-top:10px; font-size:14px; font-weight:600;"></p>
+          <div class="svg-note">temsili, gerçek veri değil</div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Piyasa Koşulu</th><th>Destekte Beklenti</th><th>Dirençte Beklenti</th></tr>
+        </thead>
+        <tbody>
+          <tr><td data-label="Koşul">Boğa (VA Üstü)</td><td data-label="Destek">Tutunur (Dönüş Alım)</td><td data-label="Direnç">Kırılır (Devam Alım)</td></tr>
+          <tr><td data-label="Koşul">Ayı (VA Altı)</td><td data-label="Destek">Kırılır (Devam Satış)</td><td data-label="Direnç">Tutunur (Dönüş Satış)</td></tr>
+          <tr><td data-label="Koşul">Testere (VA İçi)</td><td data-label="Destek">VAL Tutunur (Alım)</td><td data-label="Direnç">VAH Tutunur (Satış)</td></tr>
+        </tbody>
+      </table>
+
+      <div class="source-links">
+        Kaynak: <a href="https://www.youtube.com/watch?v=dYisamXGc6k" target="_blank" rel="noopener">This 1-Page Trading Plan</a>
+      </div>
+    </section>
+
+    <section class="module" id="mod-3">
+      <div class="mod-head">
+        <div>
+          <div class="mod-tag">Modül 3</div>
+          <h2>Pozisyon Yönetimi, İşlem Yapmama ve İnceleme</h2>
+        </div>
+        <label class="done-label"><input type="checkbox" data-done="3"> Tamamladım</label>
+      </div>
+      <div class="split">
+        <div>
+          <p><strong>4. Pozisyon Yönetimi (Trade Management):</strong> Koşulla uyumlu işlemlerde tam risk, koşula ters ama güçlü kurulumlarda düşük risk al. Jesse, sabit Take Profit emri koyup kazancı tavanla sınırlamak yerine fiyat hedefe yaklaşınca stopunu yuvarlak sayılara veya mum/kutu diplerine çekerek (trailing stop) kazananları koşturmayı önerir.</p>
+          <p><strong>5. Ne Zaman İşlem Yapılmaz?</strong> İki kesin kural: (a) Fiyat bir Değer Alanının veya HVN rafının tam ortasındaysa (adil fiyat = testere), (b) İki bölge arası mesafe iyi risk-ödül vermeyecek kadar darsa işlem açma.</p>
+          <p><strong>6. İnceleme (Review):</strong> Seans bitince kâr-zarara göre değil, karar anında gördüğün veriye göre kendini puanla (geriye dönük yanılgı / hindsight bias yapma): Koşul, Bölge, Tetikleyici ve Risk kurallarına uydun mu?</p>
+        </div>
+        <div class="visual-box">
+          <div class="btn-group" id="m3Btns">
+            <button type="button" class="active" data-m3="fixed">Sabit TP (Tavanlı)</button>
+            <button type="button" data-m3="trail">İz Süren Stop (Limitsiz)</button>
+          </div>
+          <div class="svg-wrap" id="svgM3"></div>
+          <p id="m3Desc" style="margin-top:10px; font-size:14px; font-weight:600;"></p>
+          <div class="svg-note">temsili, gerçek veri değil</div>
+        </div>
+      </div>
+
+      <div class="important-box">
+        <strong>Önemli:</strong> Karlı bir trader olmak daha fazla kazanan işlem bulmakla değil, seni zarara sokan (HVN ortası veya dar R:R) işlemleri tamamen elemekle başlar.
+      </div>
+
+      <div class="quiz-box" data-quiz="3">
+        <h3>Mini Test</h3>
+        <div class="quiz-q">
+          <div>1. Büyük alım emirleri (Big Trades) geldiği halde fiyat yukarı gidemiyorsa ne oluyordur?</div>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-ok="1">Pasif satıcılar alıcıları emiyor (Absorption) ve alıcılar tuzağa düşüyor</button>
+            <button type="button" class="quiz-opt" data-ok="0">Grafik donmuştur</button>
+            <button type="button" class="quiz-opt" data-ok="0">Mutlaka yukarı patlayacaktır</button>
+          </div>
+          <div class="quiz-fb"></div>
+        </div>
+        <div class="quiz-q">
+          <div>2. Hangi durumda kesinlikle işlem açılmamalıdır?</div>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-ok="0">Fiyat değer alanının dışında açıldığında</button>
+            <button type="button" class="quiz-opt" data-ok="1">Fiyat HVN / Değer Alanının tam ortasındayken</button>
+            <button type="button" class="quiz-opt" data-ok="0">Gamma raporu trend gösterdiğinde</button>
+          </div>
+          <div class="quiz-fb"></div>
+        </div>
+      </div>
+
+      <div class="source-links">
+        Kaynaklar: <a href="https://www.youtube.com/watch?v=dYisamXGc6k" target="_blank" rel="noopener">1-Page Trading Plan</a> · <a href="https://www.youtube.com/watch?v=OkQU95OlUps" target="_blank" rel="noopener">How To Learn Trading Fast</a>
+      </div>
+    </section>
+
+    <section class="glossary">
+      <h2>Bölüm Sözlüğü</h2>
+      <input type="text" class="search-input" id="glossSearch" placeholder="Terim ara (ör. absorption, GEX, kutu)...">
+      <div class="glossary-list" id="glossList"></div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <strong>Profitable Trader Kursu — Bölüm 5 / 6</strong>
+      <div style="font-size:13px; color:#a1a9c0; margin-top:4px;">Kaynak: Jesse Rogers (Casper Trading) eğitim serisi. Bu içerik yalnızca eğitim amaçlıdır, yatırım tavsiyesi değildir.</div>
+    </div>
+    <div class="footer-nav">
+      <a class="footer-btn" href="bolum-4.html">Önceki: Bölüm 4</a>
+      <a class="footer-btn" href="bolum-6.html">Sonraki: Bölüm 6</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const PREFIX = 'b5_';
+  const body = document.body;
+  const themeBtn = document.getElementById('themeBtn');
+  function getStored(k, d) { try { return localStorage.getItem(PREFIX + k) || d; } catch(e) { return d; } }
+  function setStored(k, v) { try { localStorage.setItem(PREFIX + k, v); } catch(e) {} }
+  function cssVar(n) { return getComputedStyle(body).getPropertyValue(n).trim(); }
+  function applyTheme(t) {
+    if (t === 'dark') { body.setAttribute('data-theme', 'dark'); themeBtn.textContent = 'Açık Tema'; }
+    else { body.removeAttribute('data-theme'); themeBtn.textContent = 'Koyu Tema'; }
+    drawAll();
+  }
+  themeBtn.addEventListener('click', () => {
+    const next = body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    setStored('theme', next); applyTheme(next);
+  });
+
+  const checks = document.querySelectorAll('input[data-done]');
+  function updateProgress() {
+    let done = 0;
+    checks.forEach(c => {
+      const id = c.getAttribute('data-done'), nav = document.querySelector(`[data-nav="${id}"]`);
+      if (c.checked) { done++; if (nav) nav.classList.add('done'); } else { if (nav) nav.classList.remove('done'); }
+    });
+    document.getElementById('progressText').textContent = `${done} / ${checks.length} modül tamamlandı`;
+    document.getElementById('progressFill').style.width = `${(done / checks.length) * 100}%`;
+  }
+  checks.forEach(c => {
+    const id = c.getAttribute('data-done');
+    c.checked = getStored('mod_' + id, '0') === '1';
+    c.addEventListener('change', () => { setStored('mod_' + id, c.checked ? '1' : '0'); updateProgress(); });
+  });
+  updateProgress();
+
+  document.querySelectorAll('.quiz-q').forEach(q => {
+    const opts = q.querySelectorAll('.quiz-opt'), fb = q.querySelector('.quiz-fb');
+    opts.forEach(b => b.addEventListener('click', () => {
+      opts.forEach(x => x.classList.remove('correct', 'wrong'));
+      if (b.getAttribute('data-ok') === '1') {
+        b.classList.add('correct'); fb.style.color = cssVar('--blue'); fb.textContent = 'Doğru! Emir akışı ve plan mantığını yakaladın.';
+      } else {
+        b.classList.add('wrong'); fb.style.color = cssVar('--warm'); fb.textContent = 'Yanlış. İlgili kuralı tekrar incele.';
+      }
+    }));
+  });
+
+  const terms = [
+    ['Box Theory', 'Kutu Teorisi', 'Fiyatın denge kutuları kurarak kırılımlarla merdiven gibi ilerlemesi modeli.'],
+    ['Overnight Profile', 'Gece Profili', '18:00–09:30 EST arasındaki işlemlerin oluşturduğu hacim profili.'],
+    ['Point of Origin', 'Başlangıç Noktası', 'Büyük bir trendin kırılımı başlattığı ilk yüksek hacimli kutu.'],
+    ['Absorption', 'Emilim', 'Agresif piyasa emirlerinin pasif limit emirlerce karşılanıp fiyatın ilerleyememesi.'],
+    ['GEX (Gamma Exposure)', 'Gamma Seviyeleri', 'Opsiyon piyasa yapıcılarının hedge için işlem yapmak zorunda kaldığı kritik seviyeler.']
+  ];
+  function renderGloss(q) {
+    const f = q.trim().toLowerCase();
+    document.getElementById('glossList').innerHTML = terms
+      .filter(t => t.some(x => x.toLowerCase().includes(f)))
+      .map(t => `<div class="glossary-item"><strong>${t[0]} — ${t[1]}</strong><div style="font-size:14px; color:var(--muted); margin-top:4px;">${t[2]}</div></div>`)
+      .join('');
+  }
+  document.getElementById('glossSearch').addEventListener('input', e => renderGloss(e.target.value));
+  renderGloss('');
+
+  function makeSvg(w, h, inner) { return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" xmlns="http://www.w3.org/2000/svg" style="display:block;font-family:Overpass,sans-serif;">${inner}</svg>`; }
+  function label(x, y, txt, color, anchor='middle') {
+    const bg = cssVar('--panel');
+    return `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="13" font-weight="700" fill="${color}" stroke="${bg}" stroke-width="3" paint-order="stroke">${txt}</text>`;
+  }
+
+  let heroMode = 'stair';
+  document.querySelectorAll('#heroBtns button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#heroBtns button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); heroMode = b.getAttribute('data-h'); drawHero();
+  }));
+  function drawHero() {
+    const wrap = document.getElementById('heroSvg'), w = Math.max(300, wrap.clientWidth || 600), h = 210;
+    const bl = cssVar('--blue'), wm = cssVar('--warm'), ac = cssVar('--accent'), bd = cssVar('--band');
+    let s = '';
+    if (heroMode === 'stair') {
+      s += `<rect x="40" y="130" width="90" height="45" fill="${bd}" opacity="0.6" rx="4"/>`;
+      s += `<rect x="170" y="80" width="90" height="45" fill="${bd}" opacity="0.6" rx="4"/>`;
+      s += `<rect x="300" y="30" width="90" height="45" fill="${bd}" opacity="0.6" rx="4"/>`;
+      s += `<polyline points="45,155 130,130 175,100 260,80 305,50 390,30" fill="none" stroke="${bl}" stroke-width="4"/>`;
+      s += label(215, 145, 'Kutu Merdiveni (Devam)', bl);
+    } else {
+      s += `<line x1="20" y1="60" x2="${w-20}" y2="60" stroke="${wm}" stroke-dasharray="4 4" stroke-width="2"/>`;
+      s += `<polyline points="50,150 130,62 175,105 210,80 280,170" fill="none" stroke="${wm}" stroke-width="4"/>`;
+      s += `<circle cx="130" cy="62" r="9" fill="${ac}" opacity="0.5"/>`;
+      s += `<line x1="150" y1="105" x2="250" y2="105" stroke="${ac}" stroke-width="2"/>`;
+      s += label(130, 42, 'Büyük Alım Kabarcığı (Emilim)', ac);
+      s += label(230, 124, '2. Bacak Kırılımı', ac);
+    }
+    wrap.innerHTML = makeSvg(w, h, s);
+    document.getElementById('heroDesc').textContent = heroMode === 'stair'
+      ? 'Devam işlemlerinde fiyat kutular halinde basamak basamak ilerler; her kutunun altı yeni iz süren stop yeridir.'
+      : 'Dönüşlerde büyük emir kabarcıkları emilime uğrar ve A-şeklinin 2. bacağı kırılınca satış tetiklenir.';
+  }
+
+  let m1Step = 0;
+  const m1Caps = [
+    '1 / 3: Kutu Teorisi — Fiyat denge kutusunu hacimle kırdığında yeni kutu altına stop taşınır.',
+    '2 / 3: Gece Profili — Sabah açılışındaki sahte yükseliş gece LVN boşluğunda satıcılarla karşılaşır.',
+    '3 / 3: Başlangıç Noktası — Trendin koptuğu ilk büyük hacimli kutuya dönüşte alıcılar yeniden yüklenir.'
+  ];
+  function drawM1() {
+    const wrap = document.getElementById('svgM1'), w = Math.max(260, wrap.clientWidth || 360), h = 210;
+    const bl = cssVar('--blue'), wm = cssVar('--warm'), ac = cssVar('--accent'), bd = cssVar('--band');
+    let s = '';
+    if (m1Step === 0) {
+      s += `<rect x="30" y="120" width="80" height="45" fill="${bd}" rx="4"/><rect x="150" y="65" width="80" height="45" fill="${bd}" rx="4"/>`;
+      s += `<polyline points="40,145 120,120 160,88 260,40" fill="none" stroke="${bl}" stroke-width="4"/>`;
+      s += label(190, 130, 'Kutu Altı Stop', bl);
+    } else if (m1Step === 1) {
+      s += `<rect x="20" y="55" width="${w-40}" height="30" fill="${bd}" opacity="0.5"/>`;
+      s += `<polyline points="40,165 140,70 260,175" fill="none" stroke="${wm}" stroke-width="4"/>`;
+      s += label(140, 48, 'Gece LVN Tuzağı', ac);
+    } else {
+      s += `<rect x="30" y="120" width="90" height="45" fill="${bd}" rx="4"/>`;
+      s += `<polyline points="40,140 120,120 180,45 230,125 290,35" fill="none" stroke="${bl}" stroke-width="4"/>`;
+      s += label(100, 182, 'Başlangıç Noktası (Reload)', ac);
+    }
+    wrap.innerHTML = makeSvg(w, h, s);
+    document.getElementById('m1Count').textContent = `${m1Step+1} / 3`;
+    document.getElementById('m1Cap').textContent = m1Caps[m1Step];
+  }
+  document.getElementById('m1Prev').addEventListener('click', () => { m1Step = (m1Step + 2) % 3; drawM1(); });
+  document.getElementById('m1Next').addEventListener('click', () => { m1Step = (m1Step + 1) % 3; drawM1(); });
+
+  let m2Step = 0;
+  const m2Caps = [
+    '1 / 3: Koşul — Önceki günün Değer Alanı (VA) üstü = Boğa, altı = Ayı, içi = Testere.',
+    '2 / 3: Bölge — Sadece VAH/VAL, LVN, Değer Kenarı ve Gamma seviyelerinde bekle.',
+    '3 / 3: Tetikleyici — Big Trades emilimini gör ve 2. bacak kırılımıyla işleme gir.'
+  ];
+  function drawM2() {
+    const wrap = document.getElementById('svgM2'), w = Math.max(260, wrap.clientWidth || 360), h = 210;
+    const bl = cssVar('--blue'), ac = cssVar('--accent'), bd = cssVar('--band');
+    let s = `<rect x="25" y="95" width="${w-50}" height="70" fill="${bd}" opacity="0.55" rx="4"/>`;
+    s += label(85, 134, 'Dünkü VA', cssVar('--text'));
+    if (m2Step >= 1) {
+      s += `<line x1="25" y1="95" x2="${w-25}" y2="95" stroke="${ac}" stroke-width="2"/>`;
+      s += label(w-80, 86, 'VAH Bölgesi', ac);
+    }
+    if (m2Step >= 2) {
+      s += `<polyline points="50,60 140,95 200,72 280,32" fill="none" stroke="${bl}" stroke-width="4"/>`;
+      s += `<circle cx="140" cy="95" r="7" fill="${ac}"/>`;
+      s += label(200, 56, 'V Dönüş Tetikleyici', bl);
+    }
+    wrap.innerHTML = makeSvg(w, h, s);
+    document.getElementById('m2Count').textContent = `${m2Step+1} / 3`;
+    document.getElementById('m2Cap').textContent = m2Caps[m2Step];
+  }
+  document.getElementById('m2Prev').addEventListener('click', () => { m2Step = (m2Step + 2) % 3; drawM2(); });
+  document.getElementById('m2Next').addEventListener('click', () => { m2Step = (m2Step + 1) % 3; drawM2(); });
+
+  let m3Mode = 'fixed';
+  document.querySelectorAll('#m3Btns button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#m3Btns button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); m3Mode = b.getAttribute('data-m3'); drawM3();
+  }));
+  function drawM3() {
+    const wrap = document.getElementById('svgM3'), w = Math.max(260, wrap.clientWidth || 360), h = 210;
+    const bl = cssVar('--blue'), wm = cssVar('--warm'), ac = cssVar('--accent');
+    let s = `<polyline points="40,175 130,100 220,55 300,22" fill="none" stroke="${bl}" stroke-width="4"/>`;
+    if (m3Mode === 'fixed') {
+      s += `<line x1="25" y1="100" x2="${w-25}" y2="100" stroke="${wm}" stroke-dasharray="4 4" stroke-width="2"/>`;
+      s += label(150, 92, 'Sabit TP: Trendin Yarısı Kaçtı', wm);
+    } else {
+      s += `<line x1="120" y1="120" x2="210" y2="75" stroke="${ac}" stroke-width="3"/>`;
+      s += label(210, 108, 'İz Süren Stop: Tüm Trend Yakalandı', ac);
+    }
+    wrap.innerHTML = makeSvg(w, h, s);
+    document.getElementById('m3Desc').textContent = m3Mode === 'fixed'
+      ? 'Katı Take Profit emri kazancına tavan koyar.'
+      : 'Stopunu mum veya kutu diplerine çekerek büyük trendlerde kazananı koşturursun.';
+  }
+
+  function drawAll() { drawHero(); drawM1(); drawM2(); drawM3(); }
+  const ro = new ResizeObserver(() => drawAll());
+  ['heroSvg', 'svgM1', 'svgM2', 'svgM3'].forEach(id => { const el = document.getElementById(id); if (el) ro.observe(el); });
+  applyTheme(getStored('theme', 'light'));
+}
+</script>
+</body>
+</html>

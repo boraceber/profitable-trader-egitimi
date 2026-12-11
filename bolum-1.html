@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bölüm 1: Başlangıç, Mumların Dili ve Piyasa Yapısı</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f7fb;
+  --text: #181d2c;
+  --muted: #525a70;
+  --band: #ccd3ec;
+  --band-light: #e9ecf7;
+  --panel: #ffffff;
+  --line: #d6dae8;
+  --warm: #a8551b;
+  --accent: #d6127e;
+  --blue: #1c6d88;
+  --btn-bg: #ffffff;
+  --btn-text: #181d2c;
+  --btn-active-bg: #181d2c;
+  --btn-active-text: #f6f7fb;
+}
+[data-theme="dark"] {
+  --bg: #121622;
+  --text: #e6e9f4;
+  --muted: #a1a9c0;
+  --band: #232c4a;
+  --band-light: #192036;
+  --panel: #181d2d;
+  --line: #2f3856;
+  --warm: #e0925a;
+  --accent: #ff5aab;
+  --blue: #62c3de;
+  --btn-bg: #181d2d;
+  --btn-text: #e6e9f4;
+  --btn-active-bg: #e6e9f4;
+  --btn-active-text: #121622;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Overpass', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+h1, h2, h3 {
+  font-weight: 800;
+  line-height: 1.08;
+  margin: 0 0 14px 0;
+}
+h1 { font-size: clamp(28px, 4.5vw, 46px); }
+h2 { font-size: clamp(24px, 3vw, 34px); }
+h3 { font-size: 20px; font-weight: 700; }
+p { max-width: 68ch; margin: 0 0 14px 0; }
+a { color: var(--blue); text-decoration: underline; }
+.top-band {
+  background: var(--band);
+  padding: 28px 0 32px 0;
+  border-bottom: 1px solid var(--line);
+}
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.series-label {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text);
+}
+.theme-btn, button {
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--text);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+button.active {
+  background: var(--btn-active-bg);
+  color: var(--btn-active-text);
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.meta-pill {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.info-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+}
+.color-key {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 14px;
+}
+.swatch-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+}
+.hero-visual {
+  margin-top: 24px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px;
+}
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.main-layout {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 28px;
+  padding: 28px 0 48px 0;
+  align-items: start;
+}
+.sidebar {
+  position: sticky;
+  top: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+}
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: var(--band-light);
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 8px 0 14px 0;
+  border: 1px solid var(--line);
+}
+.progress-fill {
+  height: 100%;
+  background: var(--blue);
+  width: 0%;
+  transition: width 0.2s ease;
+}
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 44px;
+}
+.nav-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--muted);
+  flex-shrink: 0;
+}
+.nav-item.done .nav-dot {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+.module {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 28px;
+}
+.mod-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+}
+.mod-tag {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--blue);
+  margin-bottom: 4px;
+}
+.done-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--text);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  background: var(--bg);
+}
+.done-label input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--blue);
+}
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  align-items: start;
+  margin-bottom: 18px;
+}
+.visual-box {
+  background: var(--band-light);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
+}
+.svg-wrap {
+  width: 100%;
+  min-height: 220px;
+}
+.svg-note {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.step-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.step-counter {
+  font-weight: 700;
+  font-size: 14px;
+  margin-left: auto;
+}
+.concept-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.concept-card {
+  background: var(--band-light);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+}
+.concept-card strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+.example-box {
+  background: var(--bg);
+  border-left: 4px solid var(--blue);
+  border-top: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 14px 0;
+}
+.important-box {
+  background: var(--bg);
+  border-left: 4px solid var(--accent);
+  border-top: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 14px 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 15px;
+}
+th, td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+th {
+  background: var(--band-light);
+  font-weight: 700;
+}
+.quiz-box {
+  background: var(--band-light);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  margin-top: 18px;
+}
+.quiz-q {
+  margin-bottom: 16px;
+}
+.quiz-q:last-child { margin-bottom: 0; }
+.quiz-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+.quiz-opt {
+  text-align: left;
+  width: 100%;
+}
+.quiz-opt.correct {
+  background: var(--blue);
+  color: #ffffff;
+  border-color: var(--blue);
+}
+.quiz-opt.wrong {
+  background: var(--warm);
+  color: #ffffff;
+  border-color: var(--warm);
+}
+.quiz-fb {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.source-links {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
+.glossary {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 36px;
+}
+.search-input {
+  width: 100%;
+  max-width: 420px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--text);
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  margin-bottom: 16px;
+}
+.glossary-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+.glossary-item {
+  background: var(--band-light);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+}
+footer {
+  background: #121622;
+  color: #e6e9f4;
+  padding: 28px 0;
+  border-top: 1px solid #2f3856;
+}
+.footer-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer-nav {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.footer-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid #62c3de;
+  color: #e6e9f4;
+  text-decoration: none;
+  font-weight: 600;
+}
+@media (max-width: 900px) {
+  .hero-grid, .main-layout, .split {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    position: static;
+  }
+  .nav-list {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+  .nav-item {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 600px) {
+  table, thead, tbody, th, td, tr {
+    display: block;
+  }
+  thead { display: none; }
+  tr {
+    background: var(--band-light);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+  td {
+    border: none;
+    padding: 4px 0;
+  }
+  td::before {
+    content: attr(data-label) ": ";
+    font-weight: 700;
+  }
+}
+</style>
+</head>
+<body>
+<header class="top-band">
+  <div class="wrap">
+    <div class="top-bar">
+      <div class="series-label">Jesse Rogers (Casper Trading) — Bölüm 1 / 6</div>
+      <button type="button" class="theme-btn" id="themeBtn">Koyu Tema</button>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <h1>Başlangıç, Mumların Dili ve Piyasa Yapısı</h1>
+        <p>Trading'e başlarken en büyük tuzak onlarca gösterge ve şekil ezberlemektir. Bu bölümde Jesse Rogers'ın 6 adımlı yol haritasını ve mum grafiklerinin anlattığı alıcı-satıcı savaşını en sade haliyle öğreneceksin.</p>
+        <div class="meta-row">
+          <div class="meta-pill">3 Kaynak Video</div>
+          <div class="meta-pill">4 Modül</div>
+          <div class="meta-pill">4 İnteraktif Çizim</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <h3>Bölüm Bilgisi ve Renk Anlamları</h3>
+        <p style="font-size:14px; color:var(--muted); margin-bottom:8px;">Önkoşul: Yok — serinin başlangıç noktası.</p>
+        <div class="color-key">
+          <div class="swatch-row"><span class="swatch" style="background:var(--band);"></span><span>Bölge / Alan</span></div>
+          <div class="swatch-row"><span class="swatch" style="background:var(--warm);"></span><span>Risk / Dikkat</span></div>
+          <div class="swatch-row"><span class="swatch" style="background:var(--blue);"></span><span>Olumlu / Hedef</span></div>
+          <div class="swatch-row"><span class="swatch" style="background:var(--accent);"></span><span>En Önemli Nokta</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="btn-group" id="heroModeBtns">
+        <button type="button" class="active" data-hero="bull">Alıcı Baskın (Yükseliş Mumu)</button>
+        <button type="button" data-hero="bear">Satıcı Baskın (Düşüş Mumu)</button>
+        <button type="button" data-hero="reject">Reddedilme (Uzun Fitil)</button>
+      </div>
+      <div class="svg-wrap" id="heroSvgWrap"></div>
+      <p id="heroDesc" style="margin-top:10px; font-weight:600;"></p>
+      <div class="svg-note">temsili, gerçek veri değil</div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap main-layout">
+  <aside class="sidebar">
+    <div style="font-weight:700; font-size:15px;" id="progressText">0 / 4 modül tamamlandı</div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <nav class="nav-list" id="sideNav">
+      <a class="nav-item" href="#mod-1" data-nav="1"><span class="nav-dot"></span>Modül 1: Yol Haritası</a>
+      <a class="nav-item" href="#mod-2" data-nav="2"><span class="nav-dot"></span>Modül 2: Mum Anatomisi</a>
+      <a class="nav-item" href="#mod-3" data-nav="3"><span class="nav-dot"></span>Modül 3: 3 Mum Kategorisi</a>
+      <a class="nav-item" href="#mod-4" data-nav="4"><span class="nav-dot"></span>Modül 4: Çoklu Mum Hikayesi</a>
+    </nav>
+  </aside>
+
+  <main>
+    <section class="module" id="mod-1">
+      <div class="mod-head">
+        <div>
+          <div class="mod-tag">Modül 1</div>
+          <h2>Trader Yol Haritası ve 90/9/1 Gerçeği</h2>
+        </div>
+        <label class="done-label"><input type="checkbox" data-done="1"> Tamamladım</label>
+      </div>
+      <div class="split">
+        <div>
+          <p>Jesse Rogers'a göre yeni başlayanların %90'ı ilk yıl para kaybeder, %9'u başa baş kalır, sadece %1'i düzenli kazanır. Bunun sebebi zeka eksikliği değil, sürece değil paraya odaklanmaktır.</p>
+          <p>Bir futbol maçını düşün: sürekli skor tabelasına (bakiyene) bakarsan topu kaçırırsın. İyi bir trader gözünü sahada (kurallarda) tutar.</p>
+          <p>Stratejin bir kartvizitin (business card) arkasına sığabilmeli. Örneğin: sadece 09:30–11:00 arası işlem yap, günde en fazla 2 işlem aç, tek bir piyasa seç.</p>
+        </div>
+        <div class="visual-box">
+          <div class="svg-wrap" id="svgMod1"></div>
+          <div class="step-controls">
+            <button type="button" id="m1Prev">Geri</button>
+            <button type="button" id="m1Next">İleri</button>
+            <span class="step-counter" id="m1Count">1 / 6</span>
+          </div>
+          <p id="m1Caption" style="margin-top:10px; font-size:14px; font-weight:600;"></p>
+          <div class="svg-note">temsili, gerçek veri değil</div>
+        </div>
+      </div>
+
+      <div class="concept-grid">
+        <div class="concept-card">
+          <strong>1. Süreç &gt; Para</strong>
+          Skor tabelasına değil kurallara uyup uymadığına odaklan.
+        </div>
+        <div class="concept-card">
+          <strong>2. Dil Atlamama</strong>
+          İngilizce öğrenip bir hafta sonra Çince'ye geçme; tek stratejide 100 işlem tamamla.
+        </div>
+        <div class="concept-card">
+          <strong>3. Küçük Başlangıç</strong>
+          Büyük parayla değil küçük fonlu hesapla ($25-$50 değerlendirme) öğren.
+        </div>
+      </div>
+
+      <div class="example-box">
+        <strong>Videodaki örnek:</strong> Jesse Rogers, 2016'da kriptoyla başladığında ve DoorDash ile yemek dağıtıp $100'lık işlemler açtığında yıllarca hesap patlattı. Kuralları kartvizite sığdırıp 09:30 açılışındaki 5 dakikalık mum ve 1 dakikalık dengesizlik boşluğu (FVG) sistemine geçince tek bir sabah seansında 1 saat 13 dakikada $1.790 kazandığı örneği paylaşıyor.
+      </div>
+
+      <div class="important-box">
+        <strong>Önemli:</strong> 100 işlem tamamlamadan strateji değiştirmek, değişken pozisyon büyüklüğü kullanmak ve intikam işlemi (revenge trading) açmak yeni başlayanları en hızlı eleyen 3 hatadır.
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Hata</th><th>Ne Yaparsın?</th><th>Sonucu</th></tr>
+        </thead>
+        <tbody>
+          <tr><td data-label="Hata">Strateji atlama</td><td data-label="Ne Yaparsın?">2 kayıptan sonra yeni strateji ararsın</td><td data-label="Sonucu">Hiçbir sistemin istatistiğini göremezsin</td></tr>
+          <tr><td data-label="Hata">Dengesiz lot</td><td data-label="Ne Yaparsın?">Bir işlemde 1, diğerinde 5 kontrat açarsın</td><td data-label="Sonucu">Tek kayıp 4 kazancı siler</td></tr>
+          <tr><td data-label="Hata">Kayıt tutmama</td><td data-label="Ne Yaparsın?">Hatalarını günlüğe yazmazsın</td><td data-label="Sonucu">Aynı hatayı haftalarca tekrarlarsın</td></tr>
+        </tbody>
+      </table>
+
+      <div class="quiz-box" data-quiz="1">
+        <h3>Mini Test</h3>
+        <div class="quiz-q">
+          <div>1. Bir stratejinin işe yarayıp yaramadığını anlamak için Jesse Rogers en az kaç işlem verisi toplamanı öneriyor?</div>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-ok="0">10 işlem</button>
+            <button type="button" class="quiz-opt" data-ok="1">100 işlem</button>
+            <button type="button" class="quiz-opt" data-ok="0">5 işlem</button>
+          </div>
+          <div class="quiz-fb"></div>
+        </div>
+        <div class="quiz-q">
+          <div>2. "Skor tabelasına bakmamak" ne anlama gelir?</div>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-ok="1">Anlık kâr/zarar yerine plana sadık kalmak</button>
+            <button type="button" class="quiz-opt" data-ok="0">Stop loss koymamak</button>
+            <button type="button" class="quiz-opt" data-ok="0">Günde 10'dan fazla işlem açmak</button>
+          </div>
+          <div class="quiz-fb"></div>
+        </div>
+      </div>
+
+      <div class="source-links">
+        Kaynaklar: <a href="https://www.youtube.com/watch?v=6ACWbHIyxds" target="_blank" rel="noopener">Easiest Way to Start Trading (2026)</a> · <a href="https://www.youtube.com/watch?v=HC2iUkI8Dh8" target="_blank" rel="noopener">Easiest Way To Trade ICT (2 Hours)</a>
+      </div>
+    </section>
+
+    <section class="module" id="mod-2">
+      <div class="mod-head">
+        <div>
+          <div class="mod-tag">Modül 2</div>
+          <h2>Mum Grafikleri Nasıl Okunur?</h2>
+        </div>
+        <label class="done-label"><input type="checkbox" data-done="2"> Tamamladım</label>
+      </div>
+      <div class="split">
+        <div>
+          <p>Mum (candlestick) grafikteki her çubuk, belirli bir sürede alıcılar ile satıcılar arasındaki savaşın özetidir. Bu savaş 1 dakikalık grafikte de günlük grafikte de aynı psikolojiyi gösterir.</p>
+          <p>Her mum sana 4 net bilgi verir: Açılış (Open), En Yüksek (High), En Düşük (Low) ve Kapanış (Close). Kalın dikdörtgen kısma gövde (body), ince çizgilere fitil (wick) denir.</p>
+          <p>Uzun bir üst fitil alıcıların fiyatı yukarı ittiğini ama satıcıların onları ezdiğini gösterir. Uzun bir alt fitil ise satıcıların aşağı baskısının alıcılar tarafından geri püskürtüldüğünü anlatır.</p>
+        </div>
+        <div class="visual-box">
+          <div class="btn-group" id="m2Btns">
+            <button type="button" class="active" data-m2="bull">Yükseliş Mumu</button>
+            <button type="button" data-m2="bear">Düşüş Mumu</button>
+          </div>
+          <div class="svg-wrap" id="svgMod2"></div>
+          <p id="m2Desc" style="margin-top:10px; font-size:14px; font-weight:600;"></p>
+          <div class="svg-note">temsili, gerçek veri değil</div>
+        </div>
+      </div>
+
+      <div class="concept-grid">
+        <div class="concept-card">
+          <strong>Gövde (Body)</strong>
+          Açılış ile kapanış arasındaki fark; dönemi kimin kazandığını gösterir.
+        </div>
+        <div class="concept-card">
+          <strong>Fitil (Wick)</strong>
+          Fiyatın ulaşıp reddedildiği uç noktalar; başarısız saldırı izleridir.
+        </div>
+        <div class="concept-card">
+          <strong>Zaman Dilimi</strong>
+          1 dakikalık mum 1 dakikalık savaşı, günlük mum tüm günün savaşını özetler.
+        </div>
+      </div>
+
+      <div class="important-box">
+        <strong>Önemli:</strong> Kapanış fiyatı mumun en kritik bilgisidir; çünkü o sürenin sonunda kontrolün kimde kaldığını kesinleştirir.
+      </div>
+
+      <div class="quiz-box" data-quiz="2">
+        <h3>Mini Test</h3>
+        <div class="quiz-q">
+          <div>1. Çok uzun bir alt fitile sahip mum neyi anlatır?</div>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-ok="1">Satıcılar fiyatı aşağı itti ama alıcılar geri püskürttü</button>
+            <button type="button" class="quiz-opt" data-ok="0">Piyasada hiç işlem yapılmadı</button>
+            <button type="button" class="quiz-opt" data-ok="0">Fiyat mutlaka sıfıra düşecek</button>
+          </div>
+          <div class="quiz-fb"></div>
+        </div>
+        <div class="quiz-q">
+          <div>2. Mumun kalın orta kısmı (gövde) hangi iki fiyat arasındaki mesafeyi gösterir?</div>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-ok="0">En yüksek ve en düşük</button>
+            <button type="button" class="quiz-opt" data-ok="1">Açılış ve kapanış</button>
+            <button type="button" class="quiz-opt" data-ok="0">Önceki günün kapanışı ve bugünün en yükseği</button>
+          </div>
+          <div class="quiz-fb"></div>
+        </div>
+      </div>
+
+      <div class="source-links">
+        Kaynak: <a href="https://www.youtube.com/watch?v=jo2ptEbtNbY" target="_blank" rel="noopener">The Ultimate Candlestick Patterns Course</a>
+      </div>
+    </section>
+
+    <section class="module" id="mod-3">
+      <div class="mod-head">
+        <div>
+          <div class="mod-tag">Modül 3</div>
+          <h2>Ezber Yok: 3 Tekli Mum Kategorisi</h2>
+        </div>
+        <label class="done-label"><input type="checkbox" data-done="3"> Tamamladım</label>
+      </div>
+      <div class="split">
+        <div>
+          <p>Klasik kurslar sana Çekiç, Kayan Yıldız, Mezar Taşı Doji, Marubozu gibi onlarca isim ezberletir. Jesse Rogers'a göre buna gerek yok; tüm tekli mumlar sadece 3 kategoriye ayrılır.</p>
+          <p><strong>Güç Mumları (Power Candles):</strong> Büyük gövde, neredeyse sıfır fitil. Bir taraf başından sonuna kadar tam hakimiyet kurmuştur. Trend içinde devam, kritik seviyede kırılım anlamına gelir.</p>
+          <p><strong>Dönüş Mumları (Reversal Candles):</strong> Uzun fitil, küçük gövde (Çekiç / Kayan Yıldız). Bir taraf saldırmış ama gizli büyük emirlerle sertçe reddedilmiştir.</p>
+          <p><strong>Kararsızlık Mumları (Indecision Candles):</strong> Doji veya Topaç (Spinning Top). İki taraf da kazanamamıştır. Birçok kişi "uzak dur" sanır ama aslında yay gibi gerilmiş, patlamaya hazır enerjiyi gösterir.</p>
+        </div>
+        <div class="visual-box">
+          <div class="btn-group" id="m3Btns">
+            <button type="button" class="active" data-m3="power">Güç Mumu</button>
+            <button type="button" data-m3="rev">Dönüş Mumu</button>
+            <button type="button" data-m3="indec">Kararsızlık Mumu</button>
+          </div>
+          <div class="svg-wrap" id="svgMod3"></div>
+          <p id="m3Desc" style="margin-top:10px; font-size:14px; font-weight:600;"></p>
+          <div class="svg-note">temsili, gerçek veri değil</div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Kategori</th><th>Görünümü</th><th>Piyasa Hikayesi</th></tr>
+        </thead>
+        <tbody>
+          <tr><td data-label="Kategori">Güç Mumu</td><td data-label="Görünümü">Büyük gövde, minik fitil</td><td data-label="Piyasa Hikayesi">Tek taraf tam kontrol, yüksek ivme</td></tr>
+          <tr><td data-label="Kategori">Dönüş Mumu</td><td data-label="Görünümü">Küçük gövde, uzun tek fitil</td><td data-label="Piyasa Hikayesi">Sert reddedilme, seviyede savunma</td></tr>
+          <tr><td data-label="Kategori">Kararsızlık Mumu</td><td data-label="Görünümü">Minik gövde, iki yönde fitil</td><td data-label="Piyasa Hikayesi">Sıkışmış enerji, büyük hareket öncesi hazırlık</td></tr>
+        </tbody>
+      </table>
+
+      <div class="example-box">
+        <strong>Videodaki örnek:</strong> Jesse kendi öğrencilik yıllarında Morning Star, Three White Soldiers gibi kalıplar için bilgi kartları (flashcard) hazırladığını ama canlı grafikte "Acaba bu tam Morning Star mı?" diye düşünürken fırsatı kaçırıp donduğunu anlatıyor. 3 kategoriye indirdiğinde gerçek zamanlı karar vermek saniyeler sürüyor.
+      </div>
+
+      <div class="quiz-box" data-quiz="3">
+        <h3>Mini Test</h3>
+        <div class="quiz-q">
+          <div>1. Çoklu Doji veya Topaç (kararsızlık) mumları sıkıştığında piyasa genelde neye hazırlanıyordur?</div>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-ok="1">Sıkışmış enerjinin patlayacağı güçlü bir harekete</button>
+            <button type="button" class="quiz-opt" data-ok="0">Piyasanın tamamen kapanmasına</button>
+            <button type="button" class="quiz-opt" data-ok="0">Fiyatın sonsuza kadar sabit kalmasına</button>
+          </div>
+          <div class="quiz-fb"></div>
+        </div>
+        <div class="quiz-q">
+          <div>2. Çekiç ve Kayan Yıldız mumlarının ortak mesajı nedir?</div>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-ok="0">Trendin hızlandığı</button>
+            <button type="button" class="quiz-opt" data-ok="1">Bir tarafın saldırısının karşı tarafça sertçe reddedildiği</button>
+            <button type="button" class="quiz-opt" data-ok="0">Hacmin sıfır olduğu</button>
+          </div>
+          <div class="quiz-fb"></div>
+        </div>
+      </div>
+
+      <div class="source-links">
+        Kaynak: <a href="https://www.youtube.com/watch?v=jo2ptEbtNbY" target="_blank" rel="noopener">The Ultimate Candlestick Patterns Course</a>
+      </div>
+    </section>
+
+    <section class="module" id="mod-4">
+      <div class="mod-head">
+        <div>
+          <div class="mod-tag">Modül 4</div>
+          <h2>Çoklu Mum Hikayeleri ve FVG Amplifikatörü</h2>
+        </div>
+        <label class="done-label"><input type="checkbox" data-done="4"> Tamamladım</label>
+      </div>
+      <div class="split">
+        <div>
+          <p>Okuma öğrenirken her kelimeyi tek tek ezberlemedin; harfleri birleştirip cümle kurmayı öğrendin. Mumlar da böyledir: tekli mumlar harf, çoklu mum kalıpları ise cümledir.</p>
+          <p><strong>Yutma Kalıbı (Engulfing):</strong> Küçük bir mumun ardından gelen büyük güç mumu, önceki mumun gövdesini tamamen yutar. Trendde devam, dirençte ise alıcıların ezildiğini (dönüş) gösterir.</p>
+          <p><strong>3-Bar High / Low:</strong> Ortadaki mum yeni bir uç yapar ama 3. mum hızla geri çekilir; bu sahte kırılımın net hikayesidir.</p>
+          <p><strong>FVG Amplifikatörü:</strong> Eğer bu dönüş veya kırılım sırasında 1. ve 3. mumun fitilleri arasında boşluk — Adil Değer Boşluğu (Fair Value Gap, FVG) — kalırsa, kurumsal paranın aceleyle işleme girdiğini kanıtlar.</p>
+        </div>
+        <div class="visual-box">
+          <div class="svg-wrap" id="svgMod4"></div>
+          <div class="step-controls">
+            <button type="button" id="m4Prev">Geri</button>
+            <button type="button" id="m4Next">İleri</button>
+            <span class="step-counter" id="m4Count">1 / 3</span>
+          </div>
+          <p id="m4Caption" style="margin-top:10px; font-size:14px; font-weight:600;"></p>
+          <div class="svg-note">temsili, gerçek veri değil</div>
+        </div>
+      </div>
+
+      <div class="important-box">
+        <strong>Önemli:</strong> Rastgele bir yerdeki FVG veya Yutma kalıbı tek başına değersizdir. Gücünü sadece kritik bir seviyede (önceki gün/seans zirve-dip veya açılış aralığı — Detayı Bölüm 2 ve 3'te) oluştuğunda kazanır.
+      </div>
+
+      <div class="quiz-box" data-quiz="4">
+        <h3>Mini Test</h3>
+        <div class="quiz-q">
+          <div>1. Yutma (Engulfing) kalıbıyla birlikte FVG oluşması neyi güçlendirir?</div>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-ok="1">Büyük oyuncuların (kurumsal paranın) o yönde agresif şekilde girdiğini</button>
+            <button type="button" class="quiz-opt" data-ok="0">Piyasanın yatay sıkışacağını</button>
+            <button type="button" class="quiz-opt" data-ok="0">İşleme girmemek gerektiğini</button>
+          </div>
+          <div class="quiz-fb"></div>
+        </div>
+        <div class="quiz-q">
+          <div>2. Aynı Yutma kalıbı neden farklı yerlerde farklı anlam taşır?</div>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-ok="0">Mum renkleri değiştiği için</button>
+            <button type="button" class="quiz-opt" data-ok="1">Bağlama göre (trend içi devam vs dirençte dönüş) hikayesi değiştiği için</button>
+            <button type="button" class="quiz-opt" data-ok="0">Sadece hafta sonu çalıştığı için</button>
+          </div>
+          <div class="quiz-fb"></div>
+        </div>
+      </div>
+
+      <div class="source-links">
+        Kaynak: <a href="https://www.youtube.com/watch?v=jo2ptEbtNbY" target="_blank" rel="noopener">The Ultimate Candlestick Patterns Course</a>
+      </div>
+    </section>
+
+    <section class="glossary">
+      <h2>Bölüm Sözlüğü</h2>
+      <input type="text" class="search-input" id="glossSearch" placeholder="Terim ara (ör. fitil, yutma, FVG)...">
+      <div class="glossary-list" id="glossList"></div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <strong>Profitable Trader Kursu — Bölüm 1 / 6</strong>
+      <div style="font-size:13px; color:#a1a9c0; margin-top:4px;">Kaynak: Jesse Rogers (Casper Trading) eğitim serisi. Bu içerik yalnızca eğitim amaçlıdır, yatırım tavsiyesi değildir.</div>
+    </div>
+    <div class="footer-nav">
+      <a class="footer-btn" href="index.html">Ana Sayfa</a>
+      <a class="footer-btn" href="bolum-2.html">Sonraki: Bölüm 2</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const PREFIX = 'b1_';
+  const body = document.body;
+  const themeBtn = document.getElementById('themeBtn');
+
+  function getStored(k, def) {
+    try { return localStorage.getItem(PREFIX + k) || def; } catch(e) { return def; }
+  }
+  function setStored(k, v) {
+    try { localStorage.setItem(PREFIX + k, v); } catch(e) {}
+  }
+
+  function applyTheme(t) {
+    if (t === 'dark') {
+      body.setAttribute('data-theme', 'dark');
+      themeBtn.textContent = 'Açık Tema';
+    } else {
+      body.removeAttribute('data-theme');
+      themeBtn.textContent = 'Koyu Tema';
+    }
+    drawAll();
+  }
+  const savedTheme = getStored('theme', 'light');
+  themeBtn.addEventListener('click', () => {
+    const next = body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    setStored('theme', next);
+    applyTheme(next);
+  });
+
+  function cssVar(name) {
+    return getComputedStyle(body).getPropertyValue(name).trim();
+  }
+
+  // Progress & checkboxes
+  const checks = document.querySelectorAll('input[data-done]');
+  function updateProgress() {
+    let done = 0;
+    checks.forEach(c => {
+      const id = c.getAttribute('data-done');
+      const nav = document.querySelector(`[data-nav="${id}"]`);
+      if (c.checked) { done++; if (nav) nav.classList.add('done'); }
+      else { if (nav) nav.classList.remove('done'); }
+    });
+    document.getElementById('progressText').textContent = `${done} / ${checks.length} modül tamamlandı`;
+    document.getElementById('progressFill').style.width = `${(done / checks.length) * 100}%`;
+  }
+  checks.forEach(c => {
+    const id = c.getAttribute('data-done');
+    c.checked = getStored('mod_' + id, '0') === '1';
+    c.addEventListener('change', () => {
+      setStored('mod_' + id, c.checked ? '1' : '0');
+      updateProgress();
+    });
+  });
+  updateProgress();
+
+  // Quiz handler
+  document.querySelectorAll('.quiz-q').forEach(q => {
+    const opts = q.querySelectorAll('.quiz-opt');
+    const fb = q.querySelector('.quiz-fb');
+    opts.forEach(btn => {
+      btn.addEventListener('click', () => {
+        opts.forEach(b => b.classList.remove('correct', 'wrong'));
+        if (btn.getAttribute('data-ok') === '1') {
+          btn.classList.add('correct');
+          fb.style.color = cssVar('--blue');
+          fb.textContent = 'Doğru! Kuralı ve mantığı net yakaladın.';
+        } else {
+          btn.classList.add('wrong');
+          fb.style.color = cssVar('--warm');
+          fb.textContent = 'Yanlış. İlgili modül paragrafını tekrar gözden geçir.';
+        }
+      });
+    });
+  });
+
+  // Glossary
+  const terms = [
+    ['OHLC', 'Açılış-Yüksek-Düşük-Kapanış', 'Her mum çubuğunun gösterdiği 4 temel fiyat noktası.'],
+    ['Gövde (Body)', 'Mum Gövdesi', 'Açılış ile kapanış arasındaki kalın dikdörtgen bölge.'],
+    ['Fitil (Wick)', 'Mum İğnesi / Fitili', 'Fiyatın ulaşıp reddedildiği uç seviyeleri gösteren ince çizgi.'],
+    ['Power Candle', 'Güç Mumu', 'Fitilsiz veya çok kısa fitilli, tek tarafın tam kontrolünü gösteren büyük mum.'],
+    ['Reversal Candle', 'Dönüş Mumu', 'Çekiç veya Kayan Yıldız gibi uzun fitilli, sert reddedilmeyi gösteren mum.'],
+    ['Indecision Candle', 'Kararsızlık Mumu', 'Doji veya Topaç gibi küçük gövdeli, patlama öncesi sıkışmayı gösteren mum.'],
+    ['Engulfing', 'Yutma Kalıbı', 'Bir mumun gövdesinin kendinden önceki mumun gövdesini tamamen kapatması.'],
+    ['FVG (Fair Value Gap)', 'Adil Değer Boşluğu', 'Hızlı hareket sonucu 1. ve 3. mumun fitilleri arasında kalan boşluk.']
+  ];
+  const glossList = document.getElementById('glossList');
+  const glossSearch = document.getElementById('glossSearch');
+  function renderGlossary(q) {
+    const f = q.trim().toLowerCase();
+    glossList.innerHTML = terms
+      .filter(t => t.some(x => x.toLowerCase().includes(f)))
+      .map(t => `<div class="glossary-item"><strong>${t[0]} — ${t[1]}</strong><div style="font-size:14px; color:var(--muted); margin-top:4px;">${t[2]}</div></div>`)
+      .join('');
+  }
+  glossSearch.addEventListener('input', e => renderGlossary(e.target.value));
+  renderGlossary('');
+
+  // SVG Helper
+  function makeSvg(w, h, inner) {
+    return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" xmlns="http://www.w3.org/2000/svg" style="display:block;font-family:Overpass,sans-serif;">${inner}</svg>`;
+  }
+  function label(x, y, txt, color, anchor='middle') {
+    const bg = cssVar('--panel');
+    return `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="13" font-weight="700" fill="${color}" stroke="${bg}" stroke-width="3" paint-order="stroke">${txt}</text>`;
+  }
+
+  // Hero interactive
+  let heroMode = 'bull';
+  const heroDescs = {
+    bull: 'Alıcılar açılıştan kapanışa kadar kontrolü elinde tuttu; kapanış en yüksek seviyeye yakın.',
+    bear: 'Satıcılar fiyatı aşağı bastırdı; kapanış açılışın altında ve dipte gerçekleşti.',
+    reject: 'Alıcılar yukarı saldırdı ama dirençteki gizli satıcılar fiyatı aşağı iterek uzun üst fitil bıraktı.'
+  };
+  document.querySelectorAll('#heroModeBtns button').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#heroModeBtns button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      heroMode = b.getAttribute('data-hero');
+      drawHero();
+    });
+  });
+
+  function drawHero() {
+    const wrap = document.getElementById('heroSvgWrap');
+    const w = Math.max(300, wrap.clientWidth || 600);
+    const h = 210;
+    const tx = cssVar('--text'), bl = cssVar('--blue'), wm = cssVar('--warm'), ac = cssVar('--accent'), bd = cssVar('--band');
+    let svg = `<rect x="10" y="15" width="${w-20}" height="${h-30}" rx="8" fill="${bd}" opacity="0.35"/>`;
+    const cx = w * 0.45;
+    if (heroMode === 'bull') {
+      svg += `<line x1="${cx}" y1="30" x2="${cx}" y2="180" stroke="${bl}" stroke-width="3"/>`;
+      svg += `<rect x="${cx-26}" y="45" width="52" height="115" fill="${bl}" rx="4"/>`;
+      svg += label(cx+45, 50, 'Kapanış (Üst)', bl, 'start');
+      svg += label(cx+45, 160, 'Açılış (Alt)', tx, 'start');
+      svg += label(cx-40, 105, 'Alıcı Gücü', bl, 'end');
+    } else if (heroMode === 'bear') {
+      svg += `<line x1="${cx}" y1="30" x2="${cx}" y2="180" stroke="${wm}" stroke-width="3"/>`;
+      svg += `<rect x="${cx-26}" y="50" width="52" height="115" fill="${wm}" rx="4"/>`;
+      svg += label(cx+45, 55, 'Açılış (Üst)', tx, 'start');
+      svg += label(cx+45, 165, 'Kapanış (Alt)', wm, 'start');
+      svg += label(cx-40, 105, 'Satıcı Baskısı', wm, 'end');
+    } else {
+      svg += `<line x1="${cx}" y1="25" x2="${cx}" y2="180" stroke="${ac}" stroke-width="3"/>`;
+      svg += `<rect x="${cx-26}" y="130" width="52" height="34" fill="${wm}" rx="4"/>`;
+      svg += label(cx+45, 42, 'Sert Reddedilme (Üst Fitil)', ac, 'start');
+      svg += label(cx+45, 150, 'Küçük Gövde', wm, 'start');
+    }
+    wrap.innerHTML = makeSvg(w, h, svg);
+    document.getElementById('heroDesc').textContent = heroDescs[heroMode];
+  }
+
+  // Mod 1 stepper
+  let m1Step = 0;
+  const m1Steps = [
+    '1 / 6: Süreç odaklı ol; anlık kâr-zarara (skor tabelasına) değil kurallara bak.',
+    '2 / 6: Tek bir yol haritası seç; sürekli strateji değiştirme.',
+    '3 / 6: Mum anatomisi ve destek-direnç temellerini oturt.',
+    '4 / 6: Tek bir mekanik stratejiyi kartvizite sığacak netlikte uygula.',
+    '5 / 6: 100 işlem verisiyle avantajını (edge) istatistiksel olarak kanıtla.',
+    '6 / 6: Küçük değerlendirme hesabıyla ($25-$50) başla ve günlüğünü düzenli tut.'
+  ];
+  function drawMod1() {
+    const wrap = document.getElementById('svgMod1');
+    const w = Math.max(260, wrap.clientWidth || 360);
+    const h = 210;
+    const bl = cssVar('--blue'), ac = cssVar('--accent'), ln = cssVar('--line'), tx = cssVar('--text'), bg = cssVar('--panel');
+    let svg = '';
+    const pad = 24;
+    const stepW = (w - pad * 2) / 5;
+    svg += `<line x1="${pad}" y1="105" x2="${w-pad}" y2="105" stroke="${ln}" stroke-width="4"/>`;
+    for (let i = 0; i < 6; i++) {
+      const x = pad + i * stepW;
+      const active = i === m1Step;
+      const done = i < m1Step;
+      const col = active ? ac : (done ? bl : ln);
+      svg += `<circle cx="${x}" cy="105" r="${active ? 18 : 13}" fill="${active || done ? col : bg}" stroke="${col}" stroke-width="3"/>`;
+      svg += `<text x="${x}" y="110" text-anchor="middle" font-size="13" font-weight="800" fill="${active || done ? '#fff' : tx}">${i+1}</text>`;
+    }
+    svg += label(w/2, 46, 'Adım ' + (m1Step+1) + ' / 6', ac);
+    wrap.innerHTML = makeSvg(w, h, svg);
+    document.getElementById('m1Count').textContent = `${m1Step+1} / 6`;
+    document.getElementById('m1Caption').textContent = m1Steps[m1Step];
+  }
+  document.getElementById('m1Prev').addEventListener('click', () => { m1Step = (m1Step + 5) % 6; drawMod1(); });
+  document.getElementById('m1Next').addEventListener('click', () => { m1Step = (m1Step + 1) % 6; drawMod1(); });
+
+  // Mod 2 anatomy
+  let m2Mode = 'bull';
+  document.querySelectorAll('#m2Btns button').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#m2Btns button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      m2Mode = b.getAttribute('data-m2');
+      drawMod2();
+    });
+  });
+  function drawMod2() {
+    const wrap = document.getElementById('svgMod2');
+    const w = Math.max(260, wrap.clientWidth || 360);
+    const h = 230;
+    const bl = cssVar('--blue'), wm = cssVar('--warm'), tx = cssVar('--text'), ac = cssVar('--accent');
+    const col = m2Mode === 'bull' ? bl : wm;
+    const cx = w * 0.38;
+    let svg = `<line x1="${cx}" y1="25" x2="${cx}" y2="205" stroke="${col}" stroke-width="3"/>`;
+    svg += `<rect x="${cx-24}" y="70" width="48" height="90" fill="${col}" rx="4"/>`;
+    svg += label(cx+38, 32, 'En Yüksek (High)', tx, 'start');
+    svg += label(cx+38, 76, m2Mode === 'bull' ? 'Kapanış (Close)' : 'Açılış (Open)', col, 'start');
+    svg += label(cx+38, 160, m2Mode === 'bull' ? 'Açılış (Open)' : 'Kapanış (Close)', tx, 'start');
+    svg += label(cx+38, 202, 'En Düşük (Low)', tx, 'start');
+    svg += label(cx-34, 118, 'Gövde', ac, 'end');
+    wrap.innerHTML = makeSvg(w, h, svg);
+    document.getElementById('m2Desc').textContent = m2Mode === 'bull'
+      ? 'Yükseliş mumunda kapanış açılışın üzerindedir; alıcılar dönemi önde bitirmiştir.'
+      : 'Düşüş mumunda kapanış açılışın altındadır; satıcılar dönemi önde bitirmiştir.';
+  }
+
+  // Mod 3 categories
+  let m3Mode = 'power';
+  const m3Descs = {
+    power: 'Güç Mumu (Marubozu): Fitil yok denecek kadar az; tek taraf baştan sona hakim.',
+    rev: 'Dönüş Mumu (Çekiç): Uzun alt fitil satıcıların reddedildiğini ve alıcı savunmasını gösterir.',
+    indec: 'Kararsızlık Mumu (Doji): Açılış ve kapanış neredeyse aynı; patlama öncesi sıkışma.'
+  };
+  document.querySelectorAll('#m3Btns button').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#m3Btns button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      m3Mode = b.getAttribute('data-m3');
+      drawMod3();
+    });
+  });
+  function drawMod3() {
+    const wrap = document.getElementById('svgMod3');
+    const w = Math.max(260, wrap.clientWidth || 360);
+    const h = 210;
+    const bl = cssVar('--blue'), ac = cssVar('--accent'), tx = cssVar('--text');
+    const cx = w * 0.45;
+    let svg = '';
+    if (m3Mode === 'power') {
+      svg += `<line x1="${cx}" y1="35" x2="${cx}" y2="175" stroke="${bl}" stroke-width="3"/>`;
+      svg += `<rect x="${cx-24}" y="40" width="48" height="130" fill="${bl}" rx="4"/>`;
+      svg += label(cx+36, 108, 'Tam Hakimiyet', bl, 'start');
+    } else if (m3Mode === 'rev') {
+      svg += `<line x1="${cx}" y1="35" x2="${cx}" y2="185" stroke="${ac}" stroke-width="3"/>`;
+      svg += `<rect x="${cx-22}" y="40" width="44" height="36" fill="${bl}" rx="4"/>`;
+      svg += label(cx+34, 130, 'Uzun Alt Fitil (Red)', ac, 'start');
+    } else {
+      svg += `<line x1="${cx}" y1="30" x2="${cx}" y2="180" stroke="${tx}" stroke-width="3"/>`;
+      svg += `<rect x="${cx-24}" y="102" width="48" height="8" fill="${ac}" rx="2"/>`;
+      svg += label(cx+36, 109, 'Eşit Güç (Sıkışma)', ac, 'start');
+    }
+    wrap.innerHTML = makeSvg(w, h, svg);
+    document.getElementById('m3Desc').textContent = m3Descs[m3Mode];
+  }
+
+  // Mod 4 FVG + Engulfing stepper
+  let m4Step = 0;
+  const m4Steps = [
+    '1 / 3: Küçük kırmızı mum, satıcıların zayıf bir geri çekilme denemesini gösterir.',
+    '2 / 3: Dev yeşil güç mumu önceki mumu tamamen yutar (Engulfing) ve fiyatı yukarı fırlatır.',
+    '3 / 3: 1. mum ile 3. mum arasında kalan boşluk (FVG), kurumsal alıcıların aceleyle girdiğini kanıtlar.'
+  ];
+  function drawMod4() {
+    const wrap = document.getElementById('svgMod4');
+    const w = Math.max(260, wrap.clientWidth || 360);
+    const h = 220;
+    const bl = cssVar('--blue'), wm = cssVar('--warm'), ac = cssVar('--accent'), bd = cssVar('--band');
+    const x1 = w * 0.25, x2 = w * 0.5, x3 = w * 0.75;
+    let svg = '';
+    // Candle 1
+    svg += `<line x1="${x1}" y1="120" x2="${x1}" y2="180" stroke="${wm}" stroke-width="2"/>`;
+    svg += `<rect x="${x1-14}" y="135" width="28" height="32" fill="${wm}" rx="3"/>`;
+    svg += label(x1, 198, '1. Mum', wm);
+    if (m4Step >= 1) {
+      svg += `<line x1="${x2}" y1="60" x2="${x2}" y2="175" stroke="${bl}" stroke-width="2"/>`;
+      svg += `<rect x="${x2-16}" y="68" width="32" height="98" fill="${bl}" rx="3"/>`;
+      svg += label(x2, 198, '2. Yutan Mum', bl);
+    }
+    if (m4Step >= 2) {
+      svg += `<rect x="${x1+14}" y="95" width="${x3-x1-28}" height="25" fill="${ac}" opacity="0.22"/>`;
+      svg += `<line x1="${x3}" y1="30" x2="${x3}" y2="95" stroke="${bl}" stroke-width="2"/>`;
+      svg += `<rect x="${x3-14}" y="40" width="28" height="45" fill="${bl}" rx="3"/>`;
+      svg += label(x3, 198, '3. Mum', bl);
+      svg += label((x1+x3)/2, 112, 'FVG Boşluğu', ac);
+    }
+    wrap.innerHTML = makeSvg(w, h, svg);
+    document.getElementById('m4Count').textContent = `${m4Step+1} / 3`;
+    document.getElementById('m4Caption').textContent = m4Steps[m4Step];
+  }
+  document.getElementById('m4Prev').addEventListener('click', () => { m4Step = (m4Step + 2) % 3; drawMod4(); });
+  document.getElementById('m4Next').addEventListener('click', () => { m4Step = (m4Step + 1) % 3; drawMod4(); });
+
+  function drawAll() {
+    drawHero();
+    drawMod1();
+    drawMod2();
+    drawMod3();
+    drawMod4();
+  }
+
+  const ro = new ResizeObserver(() => drawAll());
+  ['heroSvgWrap', 'svgMod1', 'svgMod2', 'svgMod3', 'svgMod4'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) ro.observe(el);
+  });
+
+  applyTheme(savedTheme);
+}
+</script>
+</body>
+</html>
